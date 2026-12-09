@@ -1,0 +1,75 @@
+extends Sprite2D
+
+const board_size=8
+const cell_width=244 # i might need to change this later.
+
+const texture_holder=preload("res://scenes/texture_holder.tscn")
+
+const black_bishop = preload("res://chess-pack/chess-bishop-black.png")
+const white_bishop = preload("res://chess-pack/chess-bishop-white.png")
+const black_king = preload("res://chess-pack/chess-king-black.png")
+const white_king = preload("res://chess-pack/chess-king-white.png")
+const black_knight = preload("res://chess-pack/chess-knight-black.png")
+const white_knight = preload("res://chess-pack/chess-knight-white.png")
+const black_pawn = preload("res://chess-pack/chess-pawn-black.png")
+const white_pawn = preload("res://chess-pack/chess-pawn-white.png")
+const black_queen = preload("res://chess-pack/chess-queen-black.png")
+const white_queen = preload("res://chess-pack/chess-queen-white.png")
+const black_rook = preload("res://chess-pack/chess-rook-black.png")
+const white_rook = preload("res://chess-pack/chess-rook-white.png")
+
+@onready var pieces=$pieces
+@onready var dots=$dots
+@onready var turn=$turn
+
+#variable
+# for black pieces -6--> black king -5--> black queen -4--> black rook -3--> black bishop -2--> black knight -1--> black pawn
+#for empty space 0
+# for white pieces 6--> white king 5--> white queen 4--> white rook 3--> white bishop 2--> white knight 1--> white pawn
+
+var board : Array
+var white : bool
+var state : bool
+var moves = []
+var selected_move : Vector2
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	board.append([4,3,2,5,6,2,3,4])
+	board.append([1,1,1,1,1,1,1,1])
+	board.append([0,0,0,0,0,0,0,0])
+	board.append([0,0,0,0,0,0,0,0])
+	board.append([0,0,0,0,0,0,0,0])
+	board.append([0,0,0,0,0,0,0,0])
+	board.append([-1,-1,-1,-1,-1,-1,-1,-1])
+	board.append([-4,-3,-2,-5,-6,-2,-3,-4])
+	display_board()
+	
+func display_board():
+	for i in board_size:
+		for j in board_size:
+			var holder = texture_holder.instantiate()
+			pieces.add_child(holder)
+			holder.global_position=Vector2(j*cell_width-cell_width*3.5,-i*cell_width+cell_width*3.2)#if position seems not fixed properly change from here
+			
+			match board[i][j]:
+				#black pieces
+				-6:holder.texture = black_king
+				-5:holder.texture = black_queen
+				-4:holder.texture = black_rook
+				-3:holder.texture = black_bishop
+				-2:holder.texture = black_knight
+				-1:holder.texture = black_pawn
+				#empty space
+				0:holder.texture = null
+				#white pieces
+				6:holder.texture = white_king
+				5:holder.texture = white_queen
+				4:holder.texture = white_rook
+				3:holder.texture = white_bishop
+				2:holder.texture = white_knight
+				1:holder.texture = white_pawn
+				
+				
+			
+	

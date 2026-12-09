@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bl8jw3iopif11"]
+
+[ext_resource type="Texture2D" uid="uid://hbx6xhr8t0ms" path="res://chess-pack/board.png" id="1_bw3vb"]
+[ext_resource type="Script" uid="uid://ctglo82rm8mew" path="res://scripts/board.gd" id="2_tx6nw"]
+
+[node name="board" type="Sprite2D" unique_id=1457731949]
+texture = ExtResource("1_bw3vb")
+script = ExtResource("2_tx6nw")
+
+[node name="pieces" type="Node2D" parent="." unique_id=506200273]
+
+[node name="dots" type="Node2D" parent="." unique_id=1807489242]
+
+[node name="turn" type="Sprite2D" parent="." unique_id=720609606]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1737083901]
+zoom = Vector2(0.3, 0.3)
