@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://ypgn6d7745ud"]
 
+[ext_resource type="Script" uid="uid://bai4s6ifrmi6b" path="res://scripts/button.gd" id="1_o5qli"]
+
 [node name="main" type="Node2D" unique_id=1100449389]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1248261901]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=858514012]
+
+[node name="Button" type="Button" parent="." unique_id=804034468]
+offset_right = 459.0
+offset_bottom = 193.0
+script = ExtResource("1_o5qli")

@@ -1,9 +1,10 @@
 extends Sprite2D
 
 const board_size=8
-const cell_width=244 # i might need to change this later.
+const cell_width=250 # i might need to change this later.
 
 const texture_holder=preload("res://scenes/texture_holder.tscn")
+const piece_move = preload("res://chess-pack/download.png")
 
 const black_bishop = preload("res://chess-pack/chess-bishop-black.png")
 const white_bishop = preload("res://chess-pack/chess-bishop-white.png")
@@ -28,11 +29,10 @@ const white_rook = preload("res://chess-pack/chess-rook-white.png")
 # for white pieces 6--> white king 5--> white queen 4--> white rook 3--> white bishop 2--> white knight 1--> white pawn
 
 var board : Array
-var white : bool
-var state : bool
+var white : bool=true
+var state : bool=false
 var moves = []
 var selected_move : Vector2
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	board.append([4,3,2,5,6,2,3,4])
@@ -45,12 +45,28 @@ func _ready() -> void:
 	board.append([-4,-3,-2,-5,-6,-2,-3,-4])
 	display_board()
 	
+func _input(event):
+	if event is InputEventMouseButton && event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if is_mouse_out(): return
+			var var1 = snapped(get_global_mouse_position().x,0)/cell_width
+			var var2 = abs(snapped(get_global_mouse_position().y,0))/cell_width  #my board may vary here so recheck 
+			if !state && (white && board[var2][var1]>0 || !white && board[var2][var1] < 0):
+				var selected_piece = Vector2(var2,var1)
+				show_option(selected_piece)
+				state = true
+			
+
+func is_mouse_out():
+	if (get_global_mouse_position().x < 0 || get_global_mouse_position().x > 2000 || get_global_mouse_position().y < -2000 || get_global_mouse_position().y >0): return true
+	return false
+	
 func display_board():
 	for i in board_size:
 		for j in board_size:
 			var holder = texture_holder.instantiate()
 			pieces.add_child(holder)
-			holder.global_position=Vector2(j*cell_width-cell_width*3.5,-i*cell_width+cell_width*3.2)#if position seems not fixed properly change from here
+			holder.global_position=Vector2(j*cell_width+cell_width*0.5,-i*cell_width-cell_width*0.9)#if position seems not fixed properly change from here
 			
 			match board[i][j]:
 				#black pieces
@@ -69,7 +85,71 @@ func display_board():
 				3:holder.texture = white_bishop
 				2:holder.texture = white_knight
 				1:holder.texture = white_pawn
-				
-				
+
+func show_option(selected_piece):
+	moves = get_moves(selected_piece)
+	if moves == []:
+		state = false
+		return
+	show_dots(moves)
+
+func show_dots(moves):
+	for i in moves:
+		var holder = texture_holder.instantiate()
+		dots.add_child(holder)
+		holder.texture = piece_move
+		holder.global_position=Vector2(i.y*cell_width+cell_width*0.5,-i.x*cell_width-cell_width*0.5)
+
+func get_moves(selected_piece):
+	var _moves = []
+	match abs(board[selected_piece.x][selected_piece.y]):
+		1:print("pawn")
+		2:print('knight')
+		3:_moves = get_bishop_moves(selected_piece)   
+		4:_moves = get_rook_moves(selected_piece)
+		5:print('queen')
+		6:print('king')
+	return _moves
+
+func get_rook_moves(selected_piece):
+	var _moves=[]
+	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0)]
+	for i in directions:
+		var pos = selected_piece
+		pos += i
+		while is_valid_position(pos):
+			if is_empty(pos):_moves.append(pos)
+			elif is_enemy(pos):
+				_moves.append(pos)
+				break
+			else: break
+			pos += i
 			
+	return _moves
 	
+func get_bishop_moves(selected_piece):
+	var _moves=[]
+	var directions = [Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
+	for i in directions:
+		var pos = selected_piece
+		pos += i
+		while is_valid_position(pos):
+			if is_empty(pos):_moves.append(pos)
+			elif is_enemy(pos):
+				_moves.append(pos)
+				break
+			else: break
+			pos += i
+			
+	return _moves
+	
+func is_valid_position(pos : Vector2):
+	if (pos.x >= 0 && pos.x < board_size && pos.y >= 0 && pos.y < board_size):return true
+	return false
+
+func is_empty(pos: Vector2):
+	if board[pos.x][pos.y] == 0: return true
+	return false
+func is_enemy(pos:Vector2):
+	if (white && board[pos.x][pos.y]<0 || !white && board[pos.x][pos.y]>0): return true
+	return false

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ctglo82rm8mew" path="res://scripts/board.gd" id="2_tx6nw"]
 
 [node name="board" type="Sprite2D" unique_id=1457731949]
+position = Vector2(1001, -1005)
 texture = ExtResource("1_bw3vb")
 script = ExtResource("2_tx6nw")
 
@@ -14,4 +15,4 @@ script = ExtResource("2_tx6nw")
 [node name="turn" type="Sprite2D" parent="." unique_id=720609606]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1737083901]
-zoom = Vector2(0.3, 0.3)
+zoom = Vector2(0.25, 0.25)
