@@ -38,7 +38,7 @@ func _ready() -> void:
 	board.append([4,3,2,5,6,2,3,4])
 	board.append([1,1,1,1,1,1,1,1])
 	board.append([0,0,0,0,0,0,0,0])
-	board.append([0,0,0,0,0,0,0,0])
+	board.append([0,0,1,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([-1,-1,-1,-1,-1,-1,-1,-1])
@@ -103,12 +103,12 @@ func show_dots(moves):
 func get_moves(selected_piece):
 	var _moves = []
 	match abs(board[selected_piece.x][selected_piece.y]):
-		1:print("pawn")
-		2:print('knight')
+		1:_moves = get_pawn_moves(selected_piece)
+		2:_moves = get_knight_moves(selected_piece)
 		3:_moves = get_bishop_moves(selected_piece)   
 		4:_moves = get_rook_moves(selected_piece)
-		5:print('queen')
-		6:print('king')
+		5:_moves = get_queen_moves(selected_piece)
+		6:_moves = get_king_moves(selected_piece)
 	return _moves
 
 func get_rook_moves(selected_piece):
@@ -143,6 +143,72 @@ func get_bishop_moves(selected_piece):
 			
 	return _moves
 	
+func get_queen_moves(selected_piece):
+	var _moves=[]
+	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0),Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
+	for i in directions:
+		var pos = selected_piece
+		pos += i
+		while is_valid_position(pos):
+			if is_empty(pos):_moves.append(pos)
+			elif is_enemy(pos):
+				_moves.append(pos)
+				break
+			else: break
+			pos += i
+	return _moves
+	
+func get_king_moves(selected_piece):
+	var _moves=[]
+	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0),Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
+	for i in directions:
+		var pos = selected_piece
+		pos += i
+		if is_valid_position(pos):
+			if is_empty(pos):_moves.append(pos)
+			elif is_enemy(pos):
+				_moves.append(pos)
+			else: break
+			pos +=i
+	return _moves
+
+func get_knight_moves(selected_piece):
+	var _moves=[]
+	var directions = [Vector2(2,1),Vector2(2,-1),Vector2(1,2),Vector2(-1,2),Vector2(1,-2),Vector2(-1,-2),Vector2(-2,1),Vector2(-2,-1)]
+	for i in directions:
+		var pos = selected_piece
+		pos += i
+		if is_valid_position(pos):
+			if is_empty(pos):_moves.append(pos)
+			elif is_enemy(pos):
+				_moves.append(pos)
+			else: break
+			pos +=i
+	return _moves
+	
+func get_pawn_moves(selected_piece):
+	var _moves = []
+	var direction 
+	var is_first_move = false
+	if white: direction=Vector2(1,0)
+	if !white: direction=Vector2(-1,0)
+	
+	if (white && selected_piece.x==1 || !white && selected_piece.x==6): is_first_move=true
+	var pos = selected_piece + direction
+	if is_empty(pos): _moves.append(pos)
+	
+	pos = selected_piece + Vector2(direction.x,1)
+	if is_valid_position(pos):
+		if is_enemy(pos): _moves.append(pos)
+		
+	pos = selected_piece + Vector2(direction.x,-1)
+	if is_valid_position(pos):
+		if is_enemy(pos): _moves.append(pos)
+	pos = selected_piece + direction*2
+	
+	if (is_first_move && is_empty(pos) && is_empty(selected_piece+direction)): _moves.append(pos)
+	return _moves
+
 func is_valid_position(pos : Vector2):
 	if (pos.x >= 0 && pos.x < board_size && pos.y >= 0 && pos.y < board_size):return true
 	return false
