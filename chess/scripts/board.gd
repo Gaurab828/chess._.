@@ -33,6 +33,7 @@ var white : bool=true
 var state : bool=false
 var moves = []
 var selected_move : Vector2
+var promotion_square=null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	board.append([4,2,3,5,6,3,2,4])
@@ -65,14 +66,11 @@ func is_mouse_out():
 func display_board():
 	for child in pieces.get_children():
 		child.queue_free()
-	
-	
 	for i in board_size:
 		for j in board_size:
 			var holder = texture_holder.instantiate()
 			pieces.add_child(holder)
 			holder.global_position=Vector2(j*cell_width+cell_width*0.5,-i*cell_width-cell_width*0.9)#if position seems not fixed properly change from here
-			
 			match board[i][j]:
 				#black pieces
 				-6:holder.texture = black_king
@@ -109,6 +107,13 @@ func show_dots():
 func set_move(var2, var1):
 	for i in moves:
 		if (i.x == var2 && i.y == var1):
+			match board[selected_piece.x][selected_piece.y]:
+				1:
+					if (i.x==7): promote(i)
+						
+				-1:
+					if(i.x==0):promote(i)
+						
 			board[var2][var1]=board[selected_piece.x][selected_piece.y]
 			board[selected_piece.x][selected_piece.y] = 0
 			white = !white
@@ -236,3 +241,6 @@ func is_empty(pos: Vector2):
 func is_enemy(pos:Vector2):
 	if (white && board[pos.x][pos.y]<0 || !white && board[pos.x][pos.y]>0): return true
 	return false
+
+func promote(_var : Vector2):
+	promotion_square=_var

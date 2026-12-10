@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dbr3jxwq15w3n"]
+
+[ext_resource type="PackedScene" uid="uid://bl8jw3iopif11" path="res://scenes/board.tscn" id="1_gtu41"]
+
+[node name="play_area" type="Node2D" unique_id=2008575442]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2066290811]
+
+[node name="white_pieces" type="Control" parent="CanvasLayer" unique_id=186478999]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -50.0
+offset_right = 200.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="black_pieces" type="Control" parent="CanvasLayer" unique_id=219187548]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1533.0
+offset_top = 915.0
+offset_right = 1933.0
+offset_bottom = 1015.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="board" parent="." unique_id=1457731949 instance=ExtResource("1_gtu41")]
+position = Vector2(1000, -1000)

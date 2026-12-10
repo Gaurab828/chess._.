@@ -12,3 +12,5 @@
 offset_right = 459.0
 offset_bottom = 193.0
 script = ExtResource("1_o5qli")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
