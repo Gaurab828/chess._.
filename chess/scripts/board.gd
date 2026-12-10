@@ -27,22 +27,22 @@ const white_rook = preload("res://chess-pack/chess-rook-white.png")
 # for black pieces -6--> black king -5--> black queen -4--> black rook -3--> black bishop -2--> black knight -1--> black pawn
 #for empty space 0
 # for white pieces 6--> white king 5--> white queen 4--> white rook 3--> white bishop 2--> white knight 1--> white pawn
-
-var board : Array
+var selected_piece : Vector2
+var board : Array = []
 var white : bool=true
 var state : bool=false
 var moves = []
 var selected_move : Vector2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	board.append([4,3,2,5,6,2,3,4])
+	board.append([4,2,3,5,6,3,2,4])
 	board.append([1,1,1,1,1,1,1,1])
 	board.append([0,0,0,0,0,0,0,0])
-	board.append([0,0,1,0,0,0,0,0])
+	board.append([0,0,0,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([-1,-1,-1,-1,-1,-1,-1,-1])
-	board.append([-4,-3,-2,-5,-6,-2,-3,-4])
+	board.append([-4,-2,-3,-5,-6,-3,-2,-4])
 	display_board()
 	
 func _input(event):
@@ -52,9 +52,10 @@ func _input(event):
 			var var1 = snapped(get_global_mouse_position().x,0)/cell_width
 			var var2 = abs(snapped(get_global_mouse_position().y,0))/cell_width  #my board may vary here so recheck 
 			if !state && (white && board[var2][var1]>0 || !white && board[var2][var1] < 0):
-				var selected_piece = Vector2(var2,var1)
-				show_option(selected_piece)
+				selected_piece = Vector2(var2,var1)
+				show_option()
 				state = true
+			elif state: set_move(var2,var1)
 			
 
 func is_mouse_out():
@@ -62,6 +63,10 @@ func is_mouse_out():
 	return false
 	
 func display_board():
+	for child in pieces.get_children():
+		child.queue_free()
+	
+	
 	for i in board_size:
 		for j in board_size:
 			var holder = texture_holder.instantiate()
@@ -85,33 +90,49 @@ func display_board():
 				3:holder.texture = white_bishop
 				2:holder.texture = white_knight
 				1:holder.texture = white_pawn
-
-func show_option(selected_piece):
-	moves = get_moves(selected_piece)
+	#if white:turn.texture=TURN_WHITE
+	#else: turn.texture=TURN_BLACK
+func show_option():
+	moves = get_moves()
 	if moves == []:
 		state = false
 		return
-	show_dots(moves)
+	show_dots()
 
-func show_dots(moves):
+func show_dots():
 	for i in moves:
 		var holder = texture_holder.instantiate()
 		dots.add_child(holder)
 		holder.texture = piece_move
 		holder.global_position=Vector2(i.y*cell_width+cell_width*0.5,-i.x*cell_width-cell_width*0.5)
 
-func get_moves(selected_piece):
+func set_move(var2, var1):
+	for i in moves:
+		if (i.x == var2 && i.y == var1):
+			board[var2][var1]=board[selected_piece.x][selected_piece.y]
+			board[selected_piece.x][selected_piece.y] = 0
+			white = !white
+			display_board()
+			break
+	delete_dots()
+	state = false
+	
+func delete_dots():
+	for child in dots.get_children():
+		child.queue_free()
+
+func get_moves():
 	var _moves = []
 	match abs(board[selected_piece.x][selected_piece.y]):
-		1:_moves = get_pawn_moves(selected_piece)
-		2:_moves = get_knight_moves(selected_piece)
-		3:_moves = get_bishop_moves(selected_piece)   
-		4:_moves = get_rook_moves(selected_piece)
-		5:_moves = get_queen_moves(selected_piece)
-		6:_moves = get_king_moves(selected_piece)
+		1:_moves = get_pawn_moves()
+		2:_moves = get_knight_moves()
+		3:_moves = get_bishop_moves()   
+		4:_moves = get_rook_moves()
+		5:_moves = get_queen_moves()
+		6:_moves = get_king_moves()
 	return _moves
 
-func get_rook_moves(selected_piece):
+func get_rook_moves():
 	var _moves=[]
 	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0)]
 	for i in directions:
@@ -127,7 +148,7 @@ func get_rook_moves(selected_piece):
 			
 	return _moves
 	
-func get_bishop_moves(selected_piece):
+func get_bishop_moves():
 	var _moves=[]
 	var directions = [Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
 	for i in directions:
@@ -143,7 +164,7 @@ func get_bishop_moves(selected_piece):
 			
 	return _moves
 	
-func get_queen_moves(selected_piece):
+func get_queen_moves():
 	var _moves=[]
 	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0),Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
 	for i in directions:
@@ -158,7 +179,7 @@ func get_queen_moves(selected_piece):
 			pos += i
 	return _moves
 	
-func get_king_moves(selected_piece):
+func get_king_moves():
 	var _moves=[]
 	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0),Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
 	for i in directions:
@@ -168,11 +189,9 @@ func get_king_moves(selected_piece):
 			if is_empty(pos):_moves.append(pos)
 			elif is_enemy(pos):
 				_moves.append(pos)
-			else: break
-			pos +=i
 	return _moves
 
-func get_knight_moves(selected_piece):
+func get_knight_moves():
 	var _moves=[]
 	var directions = [Vector2(2,1),Vector2(2,-1),Vector2(1,2),Vector2(-1,2),Vector2(1,-2),Vector2(-1,-2),Vector2(-2,1),Vector2(-2,-1)]
 	for i in directions:
@@ -182,11 +201,9 @@ func get_knight_moves(selected_piece):
 			if is_empty(pos):_moves.append(pos)
 			elif is_enemy(pos):
 				_moves.append(pos)
-			else: break
-			pos +=i
 	return _moves
 	
-func get_pawn_moves(selected_piece):
+func get_pawn_moves():
 	var _moves = []
 	var direction 
 	var is_first_move = false
