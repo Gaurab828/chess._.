@@ -1,12 +1,170 @@
 [gd_scene format=3 uid="uid://dbr3jxwq15w3n"]
 
+[ext_resource type="Texture2D" uid="uid://bvecatdhur8t2" path="res://chess-pack/chess-knight-white.png" id="1_5ucis"]
 [ext_resource type="PackedScene" uid="uid://bl8jw3iopif11" path="res://scenes/board.tscn" id="1_gtu41"]
+[ext_resource type="Texture2D" uid="uid://d27qlt42vp65k" path="res://chess-pack/chess-bishop-white.png" id="2_qqltb"]
+[ext_resource type="Texture2D" uid="uid://ctq0d1w0tbdic" path="res://chess-pack/chess-rook-white.png" id="3_kd35r"]
+[ext_resource type="Texture2D" uid="uid://bnwiwo5d5irvl" path="res://chess-pack/chess-queen-white.png" id="4_rhg6e"]
+[ext_resource type="Texture2D" uid="uid://qmo02ncut4xi" path="res://chess-pack/chess-knight-black.png" id="5_28svq"]
+[ext_resource type="Texture2D" uid="uid://cs77g57xf8xma" path="res://chess-pack/chess-bishop-black.png" id="6_crupd"]
+[ext_resource type="Texture2D" uid="uid://chntw4ytsiaqr" path="res://chess-pack/chess-rook-black.png" id="7_js1l0"]
+[ext_resource type="Texture2D" uid="uid://bxbcedt8aoejd" path="res://chess-pack/chess-queen-black.png" id="8_qph36"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ig4if"]
+texture = ExtResource("1_5ucis")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4otcc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4otcc"]
+texture = ExtResource("1_5ucis")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ucis"]
+load_path = "res://.godot/imported/chess-knight-white.png-33b37de03a7eacb3327d39cfa3718c6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ya8m3"]
+texture = SubResource("CompressedTexture2D_5ucis")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3qe85"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_53xxm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6qd13"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_53xxm"]
+texture = ExtResource("2_qqltb")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qqltb"]
+load_path = "res://.godot/imported/chess-bishop-white.png-bc2e8ed09884c5153c8c91e3029bb9d6.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_khgpf"]
+texture = SubResource("CompressedTexture2D_qqltb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0l0s0"]
+texture = ExtResource("2_qqltb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pfjro"]
+texture = ExtResource("2_qqltb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ckma6"]
+texture = ExtResource("2_qqltb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d6f4m"]
+texture = ExtResource("2_qqltb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3qe85"]
+texture = ExtResource("3_kd35r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gn67o"]
+texture = ExtResource("3_kd35r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t3xsq"]
+texture = ExtResource("3_kd35r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xty8p"]
+texture = ExtResource("3_kd35r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fympg"]
+texture = ExtResource("3_kd35r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eehmi"]
+texture = ExtResource("3_kd35r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6qd13"]
+texture = ExtResource("4_rhg6e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e6at5"]
+texture = ExtResource("4_rhg6e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hrkep"]
+texture = ExtResource("4_rhg6e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c0dxk"]
+texture = ExtResource("4_rhg6e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4k11r"]
+texture = ExtResource("4_rhg6e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i0ld2"]
+texture = ExtResource("4_rhg6e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2af7i"]
+texture = ExtResource("5_28svq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nq85f"]
+texture = ExtResource("5_28svq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tm8my"]
+texture = ExtResource("5_28svq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_40j6x"]
+texture = ExtResource("5_28svq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_42n30"]
+texture = ExtResource("5_28svq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xv63k"]
+texture = ExtResource("5_28svq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dmcvc"]
+texture = ExtResource("6_crupd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tegob"]
+texture = ExtResource("6_crupd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i8suw"]
+texture = ExtResource("6_crupd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kkd0x"]
+texture = ExtResource("6_crupd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mjddj"]
+texture = ExtResource("6_crupd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_300or"]
+texture = ExtResource("6_crupd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h42cd"]
+texture = ExtResource("7_js1l0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u50kt"]
+texture = ExtResource("7_js1l0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_loupa"]
+texture = ExtResource("7_js1l0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aking"]
+texture = ExtResource("7_js1l0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jvxg2"]
+texture = ExtResource("7_js1l0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gdkwo"]
+texture = ExtResource("7_js1l0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jcsi8"]
+texture = ExtResource("8_qph36")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tdlbd"]
+texture = ExtResource("8_qph36")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1exd8"]
+texture = ExtResource("8_qph36")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_odrbi"]
+texture = ExtResource("8_qph36")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lhot3"]
+texture = ExtResource("8_qph36")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4oug8"]
+texture = ExtResource("8_qph36")
 
 [node name="play_area" type="Node2D" unique_id=2008575442]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2066290811]
 
 [node name="white_pieces" type="Control" parent="CanvasLayer" unique_id=186478999]
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -20,19 +178,126 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="2" type="Button" parent="CanvasLayer/white_pieces" unique_id=723828859 groups=["white_pieces"]]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ig4if")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4otcc")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_4otcc")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_ya8m3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_4otcc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_4otcc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3qe85")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_53xxm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6qd13")
+
+[node name="3" type="Button" parent="CanvasLayer/white_pieces" unique_id=1156516003 groups=["white_pieces"]]
+layout_mode = 0
+offset_left = 100.0
+offset_right = 200.0
+offset_bottom = 100.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_53xxm")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_khgpf")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_0l0s0")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_pfjro")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_ckma6")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_d6f4m")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3qe85")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_53xxm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6qd13")
+
+[node name="4" type="Button" parent="CanvasLayer/white_pieces" unique_id=410653614 groups=["white_pieces"]]
+layout_mode = 0
+offset_left = 200.0
+offset_right = 300.0
+offset_bottom = 100.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_3qe85")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_gn67o")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_t3xsq")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xty8p")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fympg")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_eehmi")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3qe85")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_53xxm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6qd13")
+
+[node name="5" type="Button" parent="CanvasLayer/white_pieces" unique_id=264837399 groups=["white_pieces"]]
+layout_mode = 0
+offset_left = 300.0
+offset_right = 400.0
+offset_bottom = 100.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_6qd13")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_e6at5")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_hrkep")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_c0dxk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_4k11r")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_i0ld2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3qe85")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_53xxm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6qd13")
+
 [node name="black_pieces" type="Control" parent="CanvasLayer" unique_id=219187548]
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 1533.0
-offset_top = 915.0
-offset_right = 1933.0
-offset_bottom = 1015.0
+offset_left = -200.0
+offset_top = -50.0
+offset_right = 200.0
+offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="2" type="Button" parent="CanvasLayer/black_pieces" unique_id=1513253770 groups=["black_pieces"]]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_2af7i")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_nq85f")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_tm8my")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_40j6x")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_42n30")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_xv63k")
+
+[node name="3" type="Button" parent="CanvasLayer/black_pieces" unique_id=1071420277 groups=["black_pieces"]]
+layout_mode = 0
+offset_left = 100.0
+offset_right = 200.0
+offset_bottom = 100.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_dmcvc")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_tegob")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_i8suw")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_kkd0x")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_mjddj")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_300or")
+
+[node name="4" type="Button" parent="CanvasLayer/black_pieces" unique_id=1320638123 groups=["black_pieces"]]
+layout_mode = 0
+offset_left = 200.0
+offset_right = 300.0
+offset_bottom = 100.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_h42cd")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_u50kt")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_loupa")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_aking")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_jvxg2")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_gdkwo")
+
+[node name="5" type="Button" parent="CanvasLayer/black_pieces" unique_id=916628518 groups=["black_pieces"]]
+layout_mode = 0
+offset_left = 300.0
+offset_right = 400.0
+offset_bottom = 100.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_jcsi8")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_tdlbd")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_1exd8")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_odrbi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_lhot3")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_4oug8")
 
 [node name="board" parent="." unique_id=1457731949 instance=ExtResource("1_gtu41")]
 position = Vector2(1000, -1000)
