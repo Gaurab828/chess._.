@@ -22,7 +22,8 @@ const white_rook = preload("res://chess-pack/chess-rook-white.png")
 @onready var pieces=$pieces
 @onready var dots=$dots
 @onready var turn=$turn
-
+@onready var white_pro=$"../CanvasLayer/white_pieces"
+@onready var black_pro=$"../CanvasLayer/black_pieces"
 #variable
 # for black pieces -6--> black king -5--> black queen -4--> black rook -3--> black bishop -2--> black knight -1--> black pawn
 #for empty space 0
@@ -34,6 +35,14 @@ var state : bool=false
 var moves = []
 var selected_move : Vector2
 var promotion_square=null
+
+var w_king=false
+var b_king=false
+var w_rook_l=false
+var w_rook_r=false
+var b_rook_l=false
+var b_rook_r=false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	board.append([4,2,3,5,6,3,2,4])
@@ -46,8 +55,18 @@ func _ready() -> void:
 	board.append([-4,-2,-3,-5,-6,-3,-2,-4])
 	display_board()
 	
+	var white_buttons=get_tree().get_nodes_in_group("white_pieces")
+	var black_buttons=get_tree().get_nodes_in_group("black_pieces")
+	
+	
+	for button in white_buttons:
+		button.pressed.connect(self._on_button_pressed.bind(button))
+	for button in black_buttons:
+		button.pressed.connect(self._on_button_pressed.bind(button))
+	
+	
 func _input(event):
-	if event is InputEventMouseButton && event.pressed:
+	if event is InputEventMouseButton && event.pressed && promotion_square==null:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if is_mouse_out(): return
 			var var1 = snapped(get_global_mouse_position().x,0)/cell_width
@@ -113,7 +132,38 @@ func set_move(var2, var1):
 						
 				-1:
 					if(i.x==0):promote(i)
-						
+				4:
+					if selected_piece.x == 0 && selected_piece.y == 0:w_rook_l=true
+					elif selected_piece.x == 0 && selected_piece.y == 7:w_rook_r=true
+				-4:
+					if selected_piece.x == 7 && selected_piece.y == 0:b_rook_l=true
+					elif selected_piece.x == 7 && selected_piece.y == 7:b_rook_r=true
+				6:
+					if selected_piece.x == 0 && selected_piece.y == 4:
+						w_king=true
+						if i.y==2:
+							w_rook_l=true
+							w_rook_r=true
+							board[0][0]=0
+							board[0][3]=4
+						if i.y==6:
+							w_rook_l=true
+							w_rook_r=true
+							board[0][7]=0
+							board[0][5]=4
+				-6:
+					if selected_piece.x == 7 && selected_piece.y == 4:
+						b_king=true
+						if i.y==2:
+							b_rook_l=true
+							b_rook_r=true
+							board[7][0]=0
+							board[7][3]=-4
+						if i.y==6:
+							b_rook_l=true
+							b_rook_r=true
+							board[7][7]=0
+							board[7][5]=-4
 			board[var2][var1]=board[selected_piece.x][selected_piece.y]
 			board[selected_piece.x][selected_piece.y] = 0
 			white = !white
@@ -194,6 +244,16 @@ func get_king_moves():
 			if is_empty(pos):_moves.append(pos)
 			elif is_enemy(pos):
 				_moves.append(pos)
+	if white && !w_king:
+		if !w_rook_l && is_empty(Vector2(0,1)) && is_empty(Vector2(0,2)) && is_empty(Vector2(0,3)):
+			_moves.append(Vector2(0,2))
+		if !w_rook_r && is_empty(Vector2(0,5)) && is_empty(Vector2(0,6)):
+			_moves.append(Vector2(0,6))
+	elif !white && !b_king:
+		if !b_rook_l && is_empty(Vector2(7,1)) && is_empty(Vector2(7,2)) && is_empty(Vector2(7,3)):
+			_moves.append(Vector2(7,2))
+		if !b_rook_r && is_empty(Vector2(7,5)) && is_empty(Vector2(7,6)):
+			_moves.append(Vector2(7,6))
 	return _moves
 
 func get_knight_moves():
@@ -244,3 +304,13 @@ func is_enemy(pos:Vector2):
 
 func promote(_var : Vector2):
 	promotion_square=_var
+	white_pro.visible=white
+	black_pro.visible=!white
+	
+func _on_button_pressed(button):
+	var num_char = int(button.name.substr(0,1))
+	board[promotion_square.x][promotion_square.y]= -num_char if white else num_char
+	white_pro.visible=false
+	black_pro.visible=false
+	promotion_square = null
+	display_board()

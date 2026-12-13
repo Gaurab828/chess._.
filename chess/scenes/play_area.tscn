@@ -18,6 +18,9 @@ texture = ExtResource("1_5ucis")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4otcc"]
 texture = ExtResource("1_5ucis")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28svq"]
+texture = ExtResource("1_5ucis")
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ucis"]
 load_path = "res://.godot/imported/chess-knight-white.png-33b37de03a7eacb3327d39cfa3718c6c.ctex"
 
@@ -42,6 +45,9 @@ texture = SubResource("CompressedTexture2D_qqltb")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0l0s0"]
 texture = ExtResource("2_qqltb")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_crupd"]
+texture = ExtResource("2_qqltb")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pfjro"]
 texture = ExtResource("2_qqltb")
 
@@ -58,6 +64,9 @@ texture = ExtResource("3_kd35r")
 texture = ExtResource("3_kd35r")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t3xsq"]
+texture = ExtResource("3_kd35r")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_js1l0"]
 texture = ExtResource("3_kd35r")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xty8p"]
@@ -78,6 +87,9 @@ texture = ExtResource("4_rhg6e")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hrkep"]
 texture = ExtResource("4_rhg6e")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qph36"]
+texture = ExtResource("4_rhg6e")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c0dxk"]
 texture = ExtResource("4_rhg6e")
 
@@ -94,6 +106,9 @@ texture = ExtResource("5_28svq")
 texture = ExtResource("5_28svq")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tm8my"]
+texture = ExtResource("5_28svq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ucis"]
 texture = ExtResource("5_28svq")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_40j6x"]
@@ -114,6 +129,9 @@ texture = ExtResource("6_crupd")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i8suw"]
 texture = ExtResource("6_crupd")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qqltb"]
+texture = ExtResource("6_crupd")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kkd0x"]
 texture = ExtResource("6_crupd")
 
@@ -132,6 +150,9 @@ texture = ExtResource("7_js1l0")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_loupa"]
 texture = ExtResource("7_js1l0")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kd35r"]
+texture = ExtResource("7_js1l0")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aking"]
 texture = ExtResource("7_js1l0")
 
@@ -148,6 +169,9 @@ texture = ExtResource("8_qph36")
 texture = ExtResource("8_qph36")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1exd8"]
+texture = ExtResource("8_qph36")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rhg6e"]
 texture = ExtResource("8_qph36")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_odrbi"]
@@ -185,6 +209,7 @@ offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_ig4if")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4otcc")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_4otcc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_28svq")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_ya8m3")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_4otcc")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_4otcc")
@@ -200,6 +225,7 @@ offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_53xxm")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_khgpf")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_0l0s0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_crupd")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_pfjro")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_ckma6")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_d6f4m")
@@ -215,6 +241,7 @@ offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_3qe85")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_gn67o")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_t3xsq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_js1l0")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_xty8p")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_fympg")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_eehmi")
@@ -230,6 +257,7 @@ offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_6qd13")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_e6at5")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_hrkep")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qph36")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_c0dxk")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_4k11r")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_i0ld2")
@@ -259,6 +287,7 @@ offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_2af7i")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_nq85f")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_tm8my")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5ucis")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_40j6x")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_42n30")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_xv63k")
@@ -271,6 +300,7 @@ offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_dmcvc")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_tegob")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_i8suw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qqltb")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_kkd0x")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_mjddj")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_300or")
@@ -283,6 +313,7 @@ offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_h42cd")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_u50kt")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_loupa")
+theme_override_styles/hover = SubResource("StyleBoxTexture_kd35r")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_aking")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_jvxg2")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_gdkwo")
@@ -295,6 +326,7 @@ offset_bottom = 100.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_jcsi8")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_tdlbd")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_1exd8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rhg6e")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_odrbi")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_lhot3")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_4oug8")
