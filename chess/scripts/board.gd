@@ -45,6 +45,9 @@ var b_rook_r=false
 
 var en_passant = null
 
+var white_king_pos=Vector2(0,4)
+var black_king_pos=Vector2(7,4)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	board.append([4,2,3,5,6,3,2,4])
@@ -165,6 +168,7 @@ func set_move(var2, var1):
 							w_rook_r=true
 							board[0][7]=0
 							board[0][5]=4
+					white_king_pos=i
 				-6:
 					if selected_piece.x == 7 && selected_piece.y == 4:
 						b_king=true
@@ -178,6 +182,7 @@ func set_move(var2, var1):
 							b_rook_r=true
 							board[7][7]=0
 							board[7][5]=-4
+					black_king_pos=i
 			if !just_now: en_passant = null
 			board[var2][var1]=board[selected_piece.x][selected_piece.y]
 			board[selected_piece.x][selected_piece.y] = 0
@@ -252,13 +257,20 @@ func get_queen_moves():
 func get_king_moves():
 	var _moves=[]
 	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0),Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
+	
+	if white:
+		board[white_king_pos.x][white_king_pos.y]=0
+	else:
+		board[black_king_pos.x][black_king_pos.y]=0
+	
 	for i in directions:
 		var pos = selected_piece
 		pos += i
 		if is_valid_position(pos):
-			if is_empty(pos):_moves.append(pos)
-			elif is_enemy(pos):
-				_moves.append(pos)
+			if !is_in_check(pos):
+				if is_empty(pos):_moves.append(pos)
+				elif is_enemy(pos):
+					_moves.append(pos)
 	if white && !w_king:
 		if !w_rook_l && is_empty(Vector2(0,1)) && is_empty(Vector2(0,2)) && is_empty(Vector2(0,3)):
 			_moves.append(Vector2(0,2))
@@ -269,6 +281,10 @@ func get_king_moves():
 			_moves.append(Vector2(7,2))
 		if !b_rook_r && is_empty(Vector2(7,5)) && is_empty(Vector2(7,6)):
 			_moves.append(Vector2(7,6))
+	if white:
+		board[white_king_pos.x][white_king_pos.y]=6
+	else:
+		board[black_king_pos.x][black_king_pos.y]=-6
 	return _moves
 
 func get_knight_moves():
@@ -332,3 +348,37 @@ func _on_button_pressed(button):
 	black_pro.visible=false
 	promotion_square = null
 	display_board()
+
+func is_in_check(king_pos : Vector2):
+	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0),Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
+	
+	var pawn_direction = 1 if white else -1
+	var pawn_attacks = [
+		king_pos + Vector2(pawn_direction,1),
+		king_pos + Vector2(pawn_direction,-1)
+	]
+	for i in pawn_attacks:
+		if is_valid_position(i):
+			if (white && board[i.x][i.y]==-1)||(!white && board[i.x][i.y]==1): return true
+	for i in directions:
+		var pos = king_pos + i
+		if is_valid_position(pos):
+			if (white && board[pos.x][pos.y]==-6)||(!white && board[pos.x][pos.y]==6): return true
+	for i in directions:
+		var pos = king_pos+i
+		while is_valid_position(pos):
+			if !is_empty(pos):
+				var piece = board[pos.x][pos.y]
+				if (i.x==0 || i.y ==0) && (white && piece in [-4,-5] || !white && piece in [4,5]):
+					return true
+				if (i.x!=0 || i.y !=0) && (white && piece in [-3, -5] || !white && piece in [3,5]):
+					return true
+				break
+			pos+=i
+	var knight_directions = [Vector2(2,1),Vector2(2,-1),Vector2(1,2),Vector2(-1,2),Vector2(1,-2),Vector2(-1,-2),Vector2(-2,1),Vector2(-2,-1)]
+	for i in knight_directions:
+		var pos = king_pos + i 
+		if is_valid_position(pos):
+			if (white && board[pos.x][pos.y]==-2) || (!white && board[pos.x][pos.y]==2):
+				return true
+	return false
