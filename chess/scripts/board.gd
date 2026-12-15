@@ -357,12 +357,12 @@ func get_pawn_moves(piece_position: Vector2):
 	if (white && piece_position.x==1 || !white && piece_position.x==6): is_first_move=true
 	
 	if en_passant!= null &&(white && piece_position.x==4 || !white && piece_position.x==3)&& abs(en_passant.y-piece_position.y)==1:
-		var pos = en_passant + direction
-		board[pos.x][pos.y]=1 if white else -1
+		var epos = en_passant + direction
+		board[epos.x][epos.y]=1 if white else -1
 		board[piece_position.x][piece_position.y]=0
 		board[en_passant.x][en_passant.y]=0
-		if white && !is_in_check(white_king_pos) || !white && !is_in_check(black_king_pos):_moves.append(pos)
-		board[pos.x][pos.y]=0
+		if white && !is_in_check(white_king_pos) || !white && !is_in_check(black_king_pos):_moves.append(epos)
+		board[epos.x][epos.y]=0
 		board[piece_position.x][piece_position.y]=1 if white else -1
 	var pos = piece_position + direction
 	if is_empty(pos):
