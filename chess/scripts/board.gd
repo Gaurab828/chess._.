@@ -191,6 +191,14 @@ func set_move(var2, var1):
 			break
 	delete_dots()
 	state = false
+	if (selected_piece.x!=var2 || selected_piece.y!=var1)&&(white && board[var2][var1]>0)&&(!white && board[var2][var1]<0):
+		selected_piece=Vector2(var2,var1)
+		show_option()
+		state = true
+	elif is_stalemate():
+		if white && is_in_check(white_king_pos) || !white && is_in_check(black_king_pos):print("checkmate")
+		else:
+			print("draw")
 	
 func delete_dots():
 	for child in dots.get_children():
@@ -363,7 +371,6 @@ func get_pawn_moves(piece_position: Vector2):
 		if white && !is_in_check(white_king_pos) || !white && !is_in_check(black_king_pos):_moves.append(pos)
 		board[pos.x][pos.y]=0
 		board[piece_position.x][piece_position.y]=1 if white else -1
-		board[piece_position.x][piece_position.y]=-1 if white else 1
 	
 	pos = piece_position + Vector2(direction.x,1)
 	if is_valid_position(pos):
@@ -456,10 +463,11 @@ func is_stalemate():
 	if white:
 		for i in board_size:
 			for j in board_size:
-				board[i][j]>0
-				if get_moves(Vector2(i,j))!=[]:false
-	elif !white:
+				if board[i][j]>0:
+					if get_moves(Vector2(i,j))!=[]:return false
+	else:
 		for i in board_size:
 			for j in board_size:
-				board[i][j]<0
-				if get_moves(Vector2(i,j))!=[]:false
+				if board[i][j]<0:
+					if get_moves(Vector2(i,j))!=[]:return false
+	return true
