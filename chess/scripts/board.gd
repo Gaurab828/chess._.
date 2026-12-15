@@ -35,6 +35,8 @@ var state : bool=false
 var moves = []
 var selected_move : Vector2
 var promotion_square=null
+var unique_board_move: Array = []
+var amount_of_same : Array =[]
 
 var w_king=false
 var b_king=false
@@ -42,6 +44,7 @@ var w_rook_l=false
 var w_rook_r=false
 var b_rook_l=false
 var b_rook_r=false
+var fifty_move_rule=0
 
 var en_passant = null
 
@@ -132,8 +135,11 @@ func set_move(var2, var1):
 	var just_now = false
 	for i in moves:
 		if (i.x == var2 && i.y == var1):
+			fifty_move_rule+=1
+			if is_enemy(Vector2(var2,var1)):fifty_move_rule=0
 			match board[selected_piece.x][selected_piece.y]:
 				1:
+					fifty_move_rule=0
 					if (i.x==7): promote(i)
 					if i.x==3 && selected_piece.x==1:
 						en_passant=i
@@ -142,6 +148,7 @@ func set_move(var2, var1):
 						if en_passant.y == i.y && selected_piece.y != i.y && en_passant.x == selected_piece.x:
 							board[en_passant.x][en_passant.y]=0
 				-1:
+					fifty_move_rule=0
 					if(i.x==0):promote(i)
 					if i.x==4 && selected_piece.x==6:
 						en_passant=i
@@ -187,6 +194,7 @@ func set_move(var2, var1):
 			board[var2][var1]=board[selected_piece.x][selected_piece.y]
 			board[selected_piece.x][selected_piece.y] = 0
 			white = !white
+			threefold_position(board)
 			display_board()
 			break
 	delete_dots()
@@ -199,6 +207,8 @@ func set_move(var2, var1):
 		if white && is_in_check(white_king_pos) || !white && is_in_check(black_king_pos):print("checkmate")
 		else:
 			print("draw")
+	if fifty_move_rule==50:print("draw")
+	if insufficient_materials():print("draw")
 	
 func delete_dots():
 	for child in dots.get_children():
@@ -471,3 +481,30 @@ func is_stalemate():
 				if board[i][j]<0:
 					if get_moves(Vector2(i,j))!=[]:return false
 	return true
+
+func insufficient_materials():
+	var white_piece=0
+	var black_piece=0
+	for i in board_size:
+		for j in board_size:
+			match board[i][j]:
+				2,3:
+					if white_piece==0: white_piece+=1
+					else: return false
+				-2,-3:
+					if black_piece==0: black_piece+=1
+					else: return false
+				6,-6,0:
+					pass
+				_:
+					return false
+	return true
+
+func threefold_position(var1 : Array):
+	for i in unique_board_move.size():
+		if var1 == unique_board_move[i]:
+			amount_of_same[i] += 1
+			if amount_of_same[i]>=3: print("draw")
+			return
+	unique_board_move.append(var1.duplicate(true))
+	amount_of_same.append(1)
