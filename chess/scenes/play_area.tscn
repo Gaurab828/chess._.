@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bvecatdhur8t2" path="res://chess-pack/chess-knight-white.png" id="1_5ucis"]
 [ext_resource type="PackedScene" uid="uid://bl8jw3iopif11" path="res://scenes/board.tscn" id="1_gtu41"]
+[ext_resource type="Texture2D" uid="uid://dqnq858jq0ffk" path="res://bg 5.jpg" id="1_qqltb"]
+[ext_resource type="Texture2D" uid="uid://dwy62r2y7j6j4" path="res://clover.png" id="2_kd35r"]
 [ext_resource type="Texture2D" uid="uid://d27qlt42vp65k" path="res://chess-pack/chess-bishop-white.png" id="2_qqltb"]
 [ext_resource type="Texture2D" uid="uid://ctq0d1w0tbdic" path="res://chess-pack/chess-rook-white.png" id="3_kd35r"]
 [ext_resource type="Texture2D" uid="uid://bnwiwo5d5irvl" path="res://chess-pack/chess-queen-white.png" id="4_rhg6e"]
@@ -184,6 +186,28 @@ texture = ExtResource("8_qph36")
 texture = ExtResource("8_qph36")
 
 [node name="play_area" type="Node2D" unique_id=2008575442]
+
+[node name="Bg5" type="Sprite2D" parent="." unique_id=914351432]
+position = Vector2(1004.00006, -1065.5001)
+scale = Vector2(2.4864583, 2.5749998)
+texture = ExtResource("1_qqltb")
+
+[node name="Clover3" type="Sprite2D" parent="." unique_id=337625300]
+position = Vector2(2050, -894)
+rotation = 0.9091233
+scale = Vector2(1.4020146, 1.3358588)
+texture = ExtResource("2_kd35r")
+
+[node name="Clover2" type="Sprite2D" parent="." unique_id=139348401]
+position = Vector2(2009, -2028.0001)
+rotation = 0.16379026
+texture = ExtResource("2_kd35r")
+
+[node name="Clover" type="Sprite2D" parent="." unique_id=955526715]
+position = Vector2(-175, -968.00006)
+rotation = -0.8609831
+scale = Vector2(2.0666666, 1.6691729)
+texture = ExtResource("2_kd35r")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2066290811]
 

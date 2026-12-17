@@ -8,6 +8,7 @@ texture = ExtResource("1_bw3vb")
 script = ExtResource("2_tx6nw")
 
 [node name="pieces" type="Node2D" parent="." unique_id=506200273]
+y_sort_enabled = true
 
 [node name="dots" type="Node2D" parent="." unique_id=1807489242]
 

@@ -53,7 +53,7 @@ var black_king_pos=Vector2(7,4)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	board.append([4,2,3,5,6,3,2,4])
+	board.append([4,2,3,5,6,3,2,4]) 
 	board.append([1,1,1,1,1,1,1,1])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
@@ -61,6 +61,14 @@ func _ready() -> void:
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([-1,-1,-1,-1,-1,-1,-1,-1])
 	board.append([-4,-2,-3,-5,-6,-3,-2,-4])
+	#board.append([4,1,0,0,0,0,-1,-4])
+	#board.append([2,1,0,0,0,0,-1,-2])
+	#board.append([3,1,0,0,0,0,-1,-3])
+	#board.append([5,1,0,0,0,0,-1,-5])
+	#board.append([6,1,0,0,0,0,-1,-6])
+	#board.append([3,1,0,0,0,0,-1,-3])
+	#board.append([2,1,0,0,0,0,-1,-2])
+	#board.append([4,1,0,0,0,0,-1,-4])
 	display_board()
 	
 	var white_buttons=get_tree().get_nodes_in_group("white_pieces")
@@ -457,7 +465,7 @@ func is_in_check(king_pos : Vector2):
 				var piece = board[pos.x][pos.y]
 				if (i.x==0 || i.y ==0) && (white && piece in [-4,-5] || !white && piece in [4,5]):
 					return true
-				if (i.x!=0 || i.y !=0) && (white && piece in [-3, -5] || !white && piece in [3,5]):
+				if (i.x!=0 && i.y !=0) && (white && piece in [-3, -5] || !white && piece in [3,5]):
 					return true
 				break
 			pos+=i
