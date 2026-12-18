@@ -2,13 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://bvecatdhur8t2" path="res://chess-pack/chess-knight-white.png" id="1_5ucis"]
 [ext_resource type="PackedScene" uid="uid://bl8jw3iopif11" path="res://scenes/board.tscn" id="1_gtu41"]
+[ext_resource type="Texture2D" uid="uid://bed7lummlqygl" path="res://New Project.jpg" id="1_qph36"]
 [ext_resource type="Texture2D" uid="uid://dqnq858jq0ffk" path="res://bg 5.jpg" id="1_qqltb"]
+[ext_resource type="Texture2D" uid="uid://chc8kfnrn0sxf" path="res://bg 2.jpg" id="2_cebvr"]
 [ext_resource type="Texture2D" uid="uid://dwy62r2y7j6j4" path="res://clover.png" id="2_kd35r"]
 [ext_resource type="Texture2D" uid="uid://d27qlt42vp65k" path="res://chess-pack/chess-bishop-white.png" id="2_qqltb"]
 [ext_resource type="Texture2D" uid="uid://ctq0d1w0tbdic" path="res://chess-pack/chess-rook-white.png" id="3_kd35r"]
+[ext_resource type="Texture2D" uid="uid://c6xkhagjmaiwl" path="res://bg 3.jpg" id="3_onlup"]
+[ext_resource type="Texture2D" uid="uid://dgqtfwpw4tmbc" path="res://bg 4.jpg" id="4_62yer"]
 [ext_resource type="Texture2D" uid="uid://bnwiwo5d5irvl" path="res://chess-pack/chess-queen-white.png" id="4_rhg6e"]
 [ext_resource type="Texture2D" uid="uid://qmo02ncut4xi" path="res://chess-pack/chess-knight-black.png" id="5_28svq"]
 [ext_resource type="Texture2D" uid="uid://cs77g57xf8xma" path="res://chess-pack/chess-bishop-black.png" id="6_crupd"]
+[ext_resource type="Texture2D" uid="uid://b2facq42fklij" path="res://bg 6.jpg" id="6_yejro"]
 [ext_resource type="Texture2D" uid="uid://chntw4ytsiaqr" path="res://chess-pack/chess-rook-black.png" id="7_js1l0"]
 [ext_resource type="Texture2D" uid="uid://bxbcedt8aoejd" path="res://chess-pack/chess-queen-black.png" id="8_qph36"]
 
@@ -187,10 +192,38 @@ texture = ExtResource("8_qph36")
 
 [node name="play_area" type="Node2D" unique_id=2008575442]
 
-[node name="Bg5" type="Sprite2D" parent="." unique_id=914351432]
+[node name="background" type="Node2D" parent="." unique_id=1420404423]
+
+[node name="Bg1" type="Sprite2D" parent="background" unique_id=295071497]
+position = Vector2(1004, -1065)
+scale = Vector2(2.5, 2.6)
+texture = ExtResource("1_qph36")
+
+[node name="Bg2" type="Sprite2D" parent="background" unique_id=1984080789]
+position = Vector2(1004, -1065)
+scale = Vector2(2.5, 2.6)
+texture = ExtResource("2_cebvr")
+
+[node name="Bg3" type="Sprite2D" parent="background" unique_id=1080859910]
+position = Vector2(1004, -1065)
+scale = Vector2(2.5, 2.6)
+texture = ExtResource("3_onlup")
+
+[node name="Bg4" type="Sprite2D" parent="background" unique_id=2036765838]
+position = Vector2(1004, -1065)
+scale = Vector2(2.5, 2.6)
+texture = ExtResource("4_62yer")
+
+[node name="Bg5" type="Sprite2D" parent="background" unique_id=914351432]
 position = Vector2(1004.00006, -1065.5001)
 scale = Vector2(2.4864583, 2.5749998)
 texture = ExtResource("1_qqltb")
+
+[node name="Bg6" type="Sprite2D" parent="background" unique_id=734607014]
+visible = false
+position = Vector2(1004, -1065)
+scale = Vector2(2.5, 2.6)
+texture = ExtResource("6_yejro")
 
 [node name="Clover3" type="Sprite2D" parent="." unique_id=337625300]
 position = Vector2(2050, -894)

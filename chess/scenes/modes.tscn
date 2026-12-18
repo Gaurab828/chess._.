@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://7qp7kithk7xm"]
+
+[ext_resource type="Texture2D" uid="uid://bed7lummlqygl" path="res://New Project.jpg" id="1_s6pmt"]
+[ext_resource type="Texture2D" uid="uid://chc8kfnrn0sxf" path="res://bg 2.jpg" id="2_esbwd"]
+[ext_resource type="Texture2D" uid="uid://c6xkhagjmaiwl" path="res://bg 3.jpg" id="3_hvxv6"]
+[ext_resource type="Texture2D" uid="uid://dgqtfwpw4tmbc" path="res://bg 4.jpg" id="4_a2r11"]
+[ext_resource type="Texture2D" uid="uid://dqnq858jq0ffk" path="res://bg 5.jpg" id="5_sw8vx"]
+[ext_resource type="Texture2D" uid="uid://b2facq42fklij" path="res://bg 6.jpg" id="6_8danh"]
+[ext_resource type="FontFile" uid="uid://be2sngnsfopqp" path="res://friendlyscribbles.ttf" id="7_esbwd"]
+
+[node name="Node" type="Node" unique_id=998777196]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1173144412]
+
+[node name="Bg1" type="Sprite2D" parent="Node2D" unique_id=1345950492]
+texture = ExtResource("1_s6pmt")
+
+[node name="Bg2" type="Sprite2D" parent="Node2D" unique_id=673051691]
+texture = ExtResource("2_esbwd")
+
+[node name="Bg3" type="Sprite2D" parent="Node2D" unique_id=1515732822]
+texture = ExtResource("3_hvxv6")
+
+[node name="Bg4" type="Sprite2D" parent="Node2D" unique_id=841163896]
+texture = ExtResource("4_a2r11")
+
+[node name="Bg5" type="Sprite2D" parent="Node2D" unique_id=152201041]
+texture = ExtResource("5_sw8vx")
+
+[node name="Bg6" type="Sprite2D" parent="Node2D" unique_id=1326600647]
+texture = ExtResource("6_8danh")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=2104333611]
+offset_left = -395.0
+offset_top = -212.0
+offset_right = -120.0
+offset_bottom = -125.0
+theme_override_fonts/normal_font = ExtResource("7_esbwd")
+theme_override_font_sizes/normal_font_size = 44
+bbcode_enabled = true
+text = "[center]White"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1932870732]
+offset_left = 79.0
+offset_top = -215.0
+offset_right = 354.0
+offset_bottom = -128.0
+theme_override_fonts/normal_font = ExtResource("7_esbwd")
+theme_override_font_sizes/normal_font_size = 44
+bbcode_enabled = true
+text = "[center]Black"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1524069024]
+offset_left = -379.0
+offset_top = -329.0
+offset_right = 334.0
+offset_bottom = -256.0
+theme_override_fonts/normal_font = ExtResource("7_esbwd")
+theme_override_font_sizes/normal_font_size = 56
+bbcode_enabled = true
+text = "[center]set handicap
+
+"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1071623132]
+zoom = Vector2(0.6, 0.6)

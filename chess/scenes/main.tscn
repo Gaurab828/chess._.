@@ -1,16 +1,83 @@
 [gd_scene format=3 uid="uid://ypgn6d7745ud"]
 
+[ext_resource type="Texture2D" uid="uid://cfii1gek2etvr" path="res://bg_for_main.jpeg" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://bai4s6ifrmi6b" path="res://scripts/button.gd" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://d2q381fnhdj6w" path="res://button_for_main.png" id="2_jyhfs"]
+[ext_resource type="FontFile" uid="uid://be2sngnsfopqp" path="res://friendlyscribbles.ttf" id="3_tbgi4"]
+[ext_resource type="Script" uid="uid://bnawx6y5nyi2t" path="res://scripts/button_quit.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://cvjbit00fo80w" path="res://scripts/modes.gd" id="5_tefeu"]
 
 [node name="main" type="Node2D" unique_id=1100449389]
+
+[node name="background" type="Sprite2D" parent="." unique_id=1864206897]
+position = Vector2(-0.50000525, -0.50001144)
+scale = Vector2(0.8549107, 0.8584656)
+texture = ExtResource("1_0wfyh")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1248261901]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=858514012]
 
-[node name="Button" type="Button" parent="." unique_id=804034468]
-offset_right = 459.0
-offset_bottom = 193.0
+[node name="start_button" type="Sprite2D" parent="." unique_id=1394153341]
+position = Vector2(0, -108)
+scale = Vector2(0.6079077, 0.43703705)
+texture = ExtResource("2_jyhfs")
+
+[node name="start" type="Button" parent="start_button" unique_id=804034468]
+offset_left = -288.18005
+offset_top = -121.271194
+offset_right = 279.89905
+offset_bottom = 114.40677
+theme_override_colors/font_color = Color(0.42352942, 0.22352941, 0.3372549, 1)
+theme_override_colors/font_hover_color = Color(0, 0.6509804, 0.5764706, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_tbgi4")
+theme_override_font_sizes/font_size = 120
+text = "Start
+"
+flat = true
 script = ExtResource("1_o5qli")
 
-[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[node name="mode_button" type="Sprite2D" parent="." unique_id=1953777852]
+position = Vector2(0, 40)
+scale = Vector2(0.6079077, 0.43703705)
+texture = ExtResource("2_jyhfs")
+
+[node name="handicap" type="Button" parent="mode_button" unique_id=705903514]
+offset_left = -289.5176
+offset_top = -114.4068
+offset_right = 278.5615
+offset_bottom = 121.27115
+theme_override_colors/font_color = Color(0.42352942, 0.22352941, 0.3372549, 1)
+theme_override_colors/font_hover_color = Color(0, 0.6509804, 0.5764706, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_tbgi4")
+theme_override_font_sizes/font_size = 120
+text = "Mode
+"
+flat = true
+script = ExtResource("5_tefeu")
+
+[node name="quit_button" type="Sprite2D" parent="." unique_id=1337072058]
+position = Vector2(1, 195)
+scale = Vector2(0.6079077, 0.43703705)
+texture = ExtResource("2_jyhfs")
+
+[node name="quit" type="Button" parent="quit_button" unique_id=299772765]
+offset_left = -294.45258
+offset_top = -114.406784
+offset_right = 273.62653
+offset_bottom = 121.27118
+theme_override_colors/font_color = Color(0.42352942, 0.22352941, 0.3372549, 1)
+theme_override_colors/font_hover_color = Color(0, 0.6509804, 0.5764706, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_tbgi4")
+theme_override_font_sizes/font_size = 120
+text = "Quit
+"
+flat = true
+script = ExtResource("5_tbgi4")
+
+[connection signal="pressed" from="start_button/start" to="start_button/start" method="_on_pressed"]
+[connection signal="pressed" from="mode_button/handicap" to="mode_button/handicap" method="_on_pressed"]
+[connection signal="pressed" from="quit_button/quit" to="quit_button/quit" method="_on_pressed"]
