@@ -78,13 +78,6 @@ text = "[center]set handicap
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1071623132]
 zoom = Vector2(0.6, 0.6)
 
-[node name="Button" type="Button" parent="." unique_id=894437244]
-offset_left = -790.0
-offset_top = -407.0
-offset_right = -668.0
-offset_bottom = -338.0
-script = ExtResource("8_hvxv6")
-
 [node name="Control" type="Control" parent="." unique_id=217085024]
 layout_mode = 3
 anchors_preset = 0
@@ -252,7 +245,7 @@ theme_override_font_sizes/font_size = 40
 text = "
 "
 
-[node name="w_left_rook2" type="CheckButton" parent="Control" unique_id=1173761401]
+[node name="b_left_rook" type="CheckButton" parent="Control" unique_id=1173761401]
 layout_mode = 0
 offset_left = 369.0
 offset_top = 103.0
@@ -348,5 +341,25 @@ theme_override_font_sizes/font_size = 40
 text = "
 "
 
-[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[node name="Button" type="Button" parent="." unique_id=894437244]
+offset_left = -790.0
+offset_top = -407.0
+offset_right = -668.0
+offset_bottom = -338.0
+script = ExtResource("8_hvxv6")
+
 [connection signal="pressed" from="Control/white_queen" to="Control" method="_on_white_queen_pressed"]
+[connection signal="pressed" from="Control/w_right_knight" to="Control" method="_on_w_right_knight_pressed"]
+[connection signal="pressed" from="Control/w_left_knight" to="Control" method="_on_w_left_knight_pressed"]
+[connection signal="pressed" from="Control/w_right_bishop" to="Control" method="_on_w_right_bishop_pressed"]
+[connection signal="pressed" from="Control/w_left_bishop" to="Control" method="_on_w_left_bishop_pressed"]
+[connection signal="pressed" from="Control/w_right_rook" to="Control" method="_on_w_right_rook_pressed"]
+[connection signal="pressed" from="Control/w_left_rook" to="Control" method="_on_w_left_rook_pressed"]
+[connection signal="pressed" from="Control/b_right_bishop" to="Control" method="_on_b_right_bishop_pressed"]
+[connection signal="pressed" from="Control/b_left_bishop" to="Control" method="_on_b_left_bishop_pressed"]
+[connection signal="pressed" from="Control/b_right_rook" to="Control" method="_on_b_right_rook_pressed"]
+[connection signal="pressed" from="Control/b_left_rook" to="Control" method="_on_b_left_rook_pressed"]
+[connection signal="pressed" from="Control/b_right_knight" to="Control" method="_on_b_right_knight_pressed"]
+[connection signal="pressed" from="Control/b_left_knight" to="Control" method="_on_b_left_knight_pressed"]
+[connection signal="pressed" from="Control/black_queen" to="Control" method="_on_black_queen_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

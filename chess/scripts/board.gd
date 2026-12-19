@@ -50,20 +50,61 @@ var en_passant = null
 
 var white_king_pos=Vector2(0,4)
 var black_king_pos=Vector2(7,4)
+
 var left_white_knight=2
+var right_white_knight=2
+var left_white_rook=4
+var right_white_rook=4
+var left_white_bishop=3
+var right_white_bishop=3
+var w_queen=5
+
+var left_black_knight=-2
+var right_black_knight=-2
+var left_black_rook=-4
+var right_black_rook=-4
+var left_black_bishop=-3
+var right_black_bishop=-3
+var b_queen=-5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Imp.wlk==true:
 		left_white_knight=0
-	board.append([4,2,3,5,6,3,left_white_knight,4]) 
+	if Imp.wrk == true:
+		right_white_knight=0
+	if Imp.blk == true:
+		left_black_knight=0
+	if Imp.brk == true:
+		right_black_knight=0
+	if Imp.wlr == true:
+		left_white_rook=0
+	if Imp.wrr == true:
+		right_white_rook=0
+	if Imp.blr == true:
+		left_black_rook=0
+	if Imp.brr == true:
+		right_black_rook=0
+	if Imp.wlb == true:
+		left_white_bishop=0
+	if Imp.wrb == true:
+		right_white_bishop=0
+	if Imp.blb == true:
+		left_black_bishop=0
+	if Imp.brb == true:
+		right_black_bishop=0
+	if Imp.wq == true:
+		w_queen=0
+	if Imp.bq == true:
+		b_queen=0
+	board.append([left_white_rook,left_white_knight,left_white_bishop, w_queen,6,right_white_bishop,right_white_knight,right_white_rook]) 
 	board.append([1,1,1,1,1,1,1,1])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([-1,-1,-1,-1,-1,-1,-1,-1])
-	board.append([-4,-2,-3,-5,-6,-3,-2,-4])
+	board.append([right_black_rook,right_black_knight,right_black_bishop,b_queen,-6,left_black_bishop,left_black_knight,left_black_rook])
 	#board.append([4,1,0,0,0,0,-1,-4])
 	#board.append([2,1,0,0,0,0,-1,-2])
 	#board.append([3,1,0,0,0,0,-1,-3])
