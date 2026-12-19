@@ -50,10 +50,13 @@ var en_passant = null
 
 var white_king_pos=Vector2(0,4)
 var black_king_pos=Vector2(7,4)
+var left_white_knight=2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	board.append([4,2,3,5,6,3,2,4]) 
+	if Imp.wlk==true:
+		left_white_knight=0
+	board.append([4,2,3,5,6,3,left_white_knight,4]) 
 	board.append([1,1,1,1,1,1,1,1])
 	board.append([0,0,0,0,0,0,0,0])
 	board.append([0,0,0,0,0,0,0,0])
