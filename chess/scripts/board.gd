@@ -24,9 +24,11 @@ const white_rook = preload("res://chess-pack/chess-rook-white.png")
 @onready var turn=$turn
 @onready var white_pro=$"../CanvasLayer/white_pieces"
 @onready var black_pro=$"../CanvasLayer/black_pieces"
+@onready var bdraw=$"../BlackDraw"
+@onready var wdraw=$"../DrawWhite"
 #variable
 # for black pieces -6--> black king -5--> black queen -4--> black rook -3--> black bishop -2--> black knight -1--> black pawn
-#for empty space 0
+#for empty space 0 mate
 # for white pieces 6--> white king 5--> white queen 4--> white rook 3--> white bishop 2--> white knight 1--> white pawn
 var selected_piece : Vector2
 var board : Array = []
@@ -271,9 +273,14 @@ func set_move(var2, var1):
 	elif is_stalemate():
 		if white && is_in_check(white_king_pos) || !white && is_in_check(black_king_pos):print("checkmate")
 		else:
-			print("draw")
-	if fifty_move_rule==50:print("draw")
-	if insufficient_materials():print("draw")
+			wdraw.visible=true
+			bdraw.visible=true
+	if fifty_move_rule==50:
+		wdraw.visible=true
+		bdraw.visible=true
+	if insufficient_materials():
+		wdraw.visible=true
+		bdraw.visible=true
 	
 func delete_dots():
 	for child in dots.get_children():
@@ -581,7 +588,9 @@ func threefold_position(var1 : Array):
 	for i in unique_board_move.size():
 		if var1 == unique_board_move[i]:
 			amount_of_same[i] += 1
-			if amount_of_same[i]>=3: print("draw")
+			if amount_of_same[i]>=3: 
+				wdraw.visible=true
+				bdraw.visible=true
 			return
 	unique_board_move.append(var1.duplicate(true))
 	amount_of_same.append(1)

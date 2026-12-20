@@ -39,30 +39,30 @@ position = Vector2(2, 1)
 texture = ExtResource("6_8danh")
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=2104333611]
-offset_left = -392.0
-offset_top = -284.0
-offset_right = -117.0
-offset_bottom = -197.0
+offset_left = -383.0
+offset_top = -348.0
+offset_right = -108.0
+offset_bottom = -261.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
 theme_override_font_sizes/normal_font_size = 44
 bbcode_enabled = true
 text = "[center]White"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1932870732]
-offset_left = 80.0
-offset_top = -283.0
-offset_right = 355.0
-offset_bottom = -196.0
+offset_left = 84.0
+offset_top = -355.0
+offset_right = 359.0
+offset_bottom = -268.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
 theme_override_font_sizes/normal_font_size = 44
 bbcode_enabled = true
 text = "[center]Black"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1524069024]
-offset_left = -319.0
-offset_top = -340.0
-offset_right = 310.0
-offset_bottom = -274.0
+offset_left = -1036.0
+offset_top = -314.0
+offset_right = -407.0
+offset_bottom = -248.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
 theme_override_font_sizes/normal_font_size = 56
 bbcode_enabled = true
@@ -76,8 +76,8 @@ zoom = Vector2(0.6, 0.6)
 layout_mode = 3
 anchors_preset = 0
 offset_left = 1.0
-offset_top = -52.0
-offset_right = 41.0
+offset_top = -144.0
+offset_right = 93.0
 offset_bottom = -12.0
 script = ExtResource("9_a2r11")
 

@@ -16,6 +16,15 @@
 [ext_resource type="Texture2D" uid="uid://b2facq42fklij" path="res://bg 6.jpg" id="6_yejro"]
 [ext_resource type="Texture2D" uid="uid://chntw4ytsiaqr" path="res://chess-pack/chess-rook-black.png" id="7_js1l0"]
 [ext_resource type="Texture2D" uid="uid://bxbcedt8aoejd" path="res://chess-pack/chess-queen-black.png" id="8_qph36"]
+[ext_resource type="Texture2D" uid="uid://k7ohpc073u3s" path="res://draw_white.png" id="17_onlup"]
+[ext_resource type="Texture2D" uid="uid://chswy5cxdhdjn" path="res://black_draw.png" id="18_62yer"]
+[ext_resource type="Script" uid="uid://bmengwonp5oa5" path="res://scripts/back.gd" id="19_62yer"]
+[ext_resource type="Script" uid="uid://sdms44lhc688" path="res://scripts/cancel.gd" id="20_yejro"]
+[ext_resource type="Script" uid="uid://cfnijlx6fdx6b" path="res://scripts/back_to_menu.gd" id="21_asykd"]
+[ext_resource type="Script" uid="uid://ditps81mkf28d" path="res://scripts/black_req.gd" id="22_1k1ay"]
+[ext_resource type="Script" uid="uid://rayrbh30pkb2" path="res://scripts/white_req.gd" id="23_cfy57"]
+[ext_resource type="Script" uid="uid://eh8s7tryv116" path="res://scripts/reject_b.gd" id="24_cfy57"]
+[ext_resource type="Script" uid="uid://bktbsygqswnkk" path="res://scripts/reject_w.gd" id="25_kmmro"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ig4if"]
 texture = ExtResource("1_5ucis")
@@ -390,3 +399,128 @@ theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_4oug
 
 [node name="board" parent="." unique_id=1457731949 instance=ExtResource("1_gtu41")]
 position = Vector2(1000, -1000)
+
+[node name="DrawWhite" type="Sprite2D" parent="." unique_id=284374196]
+visible = false
+position = Vector2(-647.5, -1211.5)
+scale = Vector2(2.7024999, 2.9324996)
+texture = ExtResource("17_onlup")
+
+[node name="BlackDraw" type="Sprite2D" parent="." unique_id=2124141416]
+visible = false
+position = Vector2(2670.5, -1186.5)
+scale = Vector2(3.1875005, 2.9225001)
+texture = ExtResource("18_62yer")
+
+[node name="backopt" type="Button" parent="." unique_id=1591263854]
+offset_left = -1299.0
+offset_top = -2292.0
+offset_right = -925.0
+offset_bottom = -2160.0
+script = ExtResource("19_62yer")
+
+[node name="menu" type="Control" parent="." unique_id=1167958763]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="cancel" type="Button" parent="menu" unique_id=967515997]
+layout_mode = 0
+offset_left = 322.0
+offset_top = -1043.0
+offset_right = 823.0
+offset_bottom = -912.0
+script = ExtResource("20_yejro")
+
+[node name="back_to_menu" type="Button" parent="menu" unique_id=367811461]
+layout_mode = 0
+offset_left = 1135.0
+offset_top = -1042.0
+offset_right = 1666.0
+offset_bottom = -922.0
+script = ExtResource("21_asykd")
+
+[node name="cross" type="Button" parent="menu" unique_id=1161974685]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = -1583.0
+offset_right = 1620.0
+offset_bottom = -1424.0
+script = ExtResource("20_yejro")
+
+[node name="requests" type="Control" parent="." unique_id=977539445]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="black_req" type="Button" parent="requests" unique_id=1298730084]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -2292.0
+offset_right = 473.0
+offset_bottom = -2189.0
+script = ExtResource("22_1k1ay")
+
+[node name="white_req" type="Button" parent="requests" unique_id=237568630]
+layout_mode = 0
+offset_left = 1597.0
+offset_top = 98.0
+offset_right = 2023.0
+offset_bottom = 210.0
+script = ExtResource("23_cfy57")
+
+[node name="black_action" type="Control" parent="." unique_id=953458641]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="accept_b" type="Button" parent="black_action" unique_id=8251628]
+layout_mode = 0
+offset_left = 1671.0
+offset_top = -2200.0
+offset_right = 1954.0
+offset_bottom = -2108.0
+
+[node name="reject_b" type="Button" parent="black_action" unique_id=642838533]
+layout_mode = 0
+offset_left = 1225.0
+offset_top = -2200.0
+offset_right = 1502.0
+offset_bottom = -2127.0
+script = ExtResource("24_cfy57")
+
+[node name="white_action" type="Control" parent="." unique_id=907245884]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="reject_w" type="Button" parent="white_action" unique_id=1704399297]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 129.0
+offset_right = 742.0
+offset_bottom = 224.0
+script = ExtResource("25_kmmro")
+
+[node name="accept_w" type="Button" parent="white_action" unique_id=444720006]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 143.0
+offset_right = 311.0
+offset_bottom = 227.0
+
+[connection signal="pressed" from="backopt" to="backopt" method="_on_pressed"]
+[connection signal="pressed" from="menu/cancel" to="menu/cancel" method="_on_pressed"]
+[connection signal="pressed" from="menu/back_to_menu" to="menu/back_to_menu" method="_on_pressed"]
+[connection signal="pressed" from="menu/cross" to="menu/cross" method="_on_pressed"]
+[connection signal="pressed" from="requests/black_req" to="requests/black_req" method="_on_pressed"]
+[connection signal="pressed" from="requests/white_req" to="requests/white_req" method="_on_pressed"]
+[connection signal="pressed" from="black_action/reject_b" to="black_action/reject_b" method="_on_pressed"]
+[connection signal="pressed" from="white_action/reject_w" to="white_action/reject_w" method="_on_pressed"]
