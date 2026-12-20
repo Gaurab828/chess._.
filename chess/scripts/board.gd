@@ -26,6 +26,8 @@ const white_rook = preload("res://chess-pack/chess-rook-white.png")
 @onready var black_pro=$"../CanvasLayer/black_pieces"
 @onready var bdraw=$"../BlackDraw"
 @onready var wdraw=$"../DrawWhite"
+@onready var white_req=$"../black_action"
+@onready var black_req=$"../white_action"
 #variable
 # for black pieces -6--> black king -5--> black queen -4--> black rook -3--> black bishop -2--> black knight -1--> black pawn
 #for empty space 0 mate
@@ -134,7 +136,7 @@ func _ready() -> void:
 	
 	
 func _input(event):
-	if event is InputEventMouseButton && event.pressed && promotion_square==null:
+	if event is InputEventMouseButton && event.pressed && promotion_square==null && !black_req.visible && !white_req.visible:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if is_mouse_out(): return
 			var var1 = snapped(get_global_mouse_position().x,0)/cell_width
