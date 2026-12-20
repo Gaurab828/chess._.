@@ -15,60 +15,54 @@
 [node name="Node2D" type="Node2D" parent="." unique_id=1173144412]
 
 [node name="Bg1" type="Sprite2D" parent="Node2D" unique_id=1345950492]
-position = Vector2(-6, 272)
-scale = Vector2(1, 1.5)
+position = Vector2(2, 1)
 texture = ExtResource("1_s6pmt")
 
 [node name="Bg2" type="Sprite2D" parent="Node2D" unique_id=673051691]
-position = Vector2(-6, 272)
-scale = Vector2(1, 1.5)
+position = Vector2(2, 1)
 texture = ExtResource("2_esbwd")
 
 [node name="Bg3" type="Sprite2D" parent="Node2D" unique_id=1515732822]
-position = Vector2(-6, 272)
-scale = Vector2(1, 1.5)
+position = Vector2(2, 1)
 texture = ExtResource("3_hvxv6")
 
 [node name="Bg4" type="Sprite2D" parent="Node2D" unique_id=841163896]
-position = Vector2(-6, 272)
-scale = Vector2(1, 1.5)
+position = Vector2(2, 1)
 texture = ExtResource("4_a2r11")
 
 [node name="Bg5" type="Sprite2D" parent="Node2D" unique_id=152201041]
-position = Vector2(-6, 272)
-scale = Vector2(1, 1.5)
+position = Vector2(2, 1)
 texture = ExtResource("5_sw8vx")
 
 [node name="Bg6" type="Sprite2D" parent="Node2D" unique_id=1326600647]
-position = Vector2(-6, 272)
-scale = Vector2(1, 1.5)
+position = Vector2(2, 1)
 texture = ExtResource("6_8danh")
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=2104333611]
-offset_left = -393.0
-offset_top = -232.0
-offset_right = -118.0
-offset_bottom = -145.0
+offset_left = -392.0
+offset_top = -284.0
+offset_right = -117.0
+offset_bottom = -197.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
 theme_override_font_sizes/normal_font_size = 44
 bbcode_enabled = true
 text = "[center]White"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1932870732]
-offset_left = 79.0
-offset_top = -231.0
-offset_right = 354.0
-offset_bottom = -144.0
+offset_left = 80.0
+offset_top = -283.0
+offset_right = 355.0
+offset_bottom = -196.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
 theme_override_font_sizes/normal_font_size = 44
 bbcode_enabled = true
 text = "[center]Black"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1524069024]
-offset_left = -320.0
-offset_top = -288.0
-offset_right = 309.0
-offset_bottom = -222.0
+offset_left = -319.0
+offset_top = -340.0
+offset_right = 310.0
+offset_bottom = -274.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
 theme_override_font_sizes/normal_font_size = 56
 bbcode_enabled = true
@@ -81,8 +75,10 @@ zoom = Vector2(0.6, 0.6)
 [node name="Control" type="Control" parent="." unique_id=217085024]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 1.0
+offset_top = -52.0
+offset_right = 41.0
+offset_bottom = -12.0
 script = ExtResource("9_a2r11")
 
 [node name="white_queen" type="CheckButton" parent="Control" unique_id=635484612]
@@ -362,4 +358,6 @@ script = ExtResource("8_hvxv6")
 [connection signal="pressed" from="Control/b_right_knight" to="Control" method="_on_b_right_knight_pressed"]
 [connection signal="pressed" from="Control/b_left_knight" to="Control" method="_on_b_left_knight_pressed"]
 [connection signal="pressed" from="Control/black_queen" to="Control" method="_on_black_queen_pressed"]
+[connection signal="pressed" from="Control/black_RNGpromotion" to="Control" method="_on_black_rn_gpromotion_pressed"]
+[connection signal="pressed" from="Control/white_RNGpromotion" to="Control" method="_on_white_rn_gpromotion_pressed"]
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

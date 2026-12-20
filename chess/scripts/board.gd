@@ -46,6 +46,8 @@ var b_rook_l=false
 var b_rook_r=false
 var fifty_move_rule=0
 
+var random_promotion=false
+
 var en_passant = null
 
 var white_king_pos=Vector2(0,4)
@@ -196,7 +198,9 @@ func set_move(var2, var1):
 			match board[selected_piece.x][selected_piece.y]:
 				1:
 					fifty_move_rule=0
-					if (i.x==7): promote(i)
+					if (i.x==7):
+						if (!Imp.wrp):promote(i)
+						else:random_promotion=true
 					if i.x==3 && selected_piece.x==1:
 						en_passant=i
 						just_now=true
@@ -205,7 +209,9 @@ func set_move(var2, var1):
 							board[en_passant.x][en_passant.y]=0
 				-1:
 					fifty_move_rule=0
-					if(i.x==0):promote(i)
+					if(i.x==0):
+						if (!Imp.brp):promote(i)
+						else:random_promotion=true
 					if i.x==4 && selected_piece.x==6:
 						en_passant=i
 						just_now=true
@@ -250,6 +256,9 @@ func set_move(var2, var1):
 			board[var2][var1]=board[selected_piece.x][selected_piece.y]
 			board[selected_piece.x][selected_piece.y] = 0
 			white = !white
+			if random_promotion:
+				random_promotion=false
+				apply_random_promotion(i)
 			threefold_position(board)
 			display_board()
 			break
@@ -424,12 +433,14 @@ func get_pawn_moves(piece_position: Vector2):
 	
 	if en_passant!= null &&(white && piece_position.x==4 || !white && piece_position.x==3)&& abs(en_passant.y-piece_position.y)==1:
 		var epos = en_passant + direction
+		var enemy = board[en_passant.x][en_passant.y]
 		board[epos.x][epos.y]=1 if white else -1
 		board[piece_position.x][piece_position.y]=0
 		board[en_passant.x][en_passant.y]=0
 		if white && !is_in_check(white_king_pos) || !white && !is_in_check(black_king_pos):_moves.append(epos)
 		board[epos.x][epos.y]=0
 		board[piece_position.x][piece_position.y]=1 if white else -1
+		board[en_passant.x][en_passant.y]=enemy
 	var pos = piece_position + direction
 	if is_empty(pos):
 		board[pos.x][pos.y]=1 if white else -1
@@ -482,15 +493,25 @@ func promote(_var : Vector2):
 	promotion_square=_var
 	white_pro.visible=white
 	black_pro.visible=!white
-	
+		
 func _on_button_pressed(button):
 	var num_char = int(button.name.substr(0,1))
+	apply_promotion(num_char)
+	
+func apply_promotion(num_char):
 	board[promotion_square.x][promotion_square.y]= -num_char if white else num_char
 	white_pro.visible=false
 	black_pro.visible=false
-	promotion_square = null
 	display_board()
-
+	promotion_square = null
+	
+func apply_random_promotion(_var:Vector2):
+	promotion_square= _var
+	var num=randi_range(2,5)
+	board[promotion_square.x][promotion_square.y]=-num if white else num
+	display_board()
+	promotion_square = null
+	
 func is_in_check(king_pos : Vector2):
 	var directions = [Vector2(0,1),Vector2(0,-1),Vector2(1,0),Vector2(-1,0),Vector2(1,1),Vector2(1,-1),Vector2(-1,1),Vector2(-1,-1)]
 	
