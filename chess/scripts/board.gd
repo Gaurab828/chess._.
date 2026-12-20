@@ -79,12 +79,16 @@ func _ready() -> void:
 		right_black_knight=0
 	if Imp.wlr == true:
 		left_white_rook=0
+		w_rook_l=true
 	if Imp.wrr == true:
 		right_white_rook=0
+		w_rook_r=true
 	if Imp.blr == true:
 		left_black_rook=0
+		b_rook_l=true
 	if Imp.brr == true:
 		right_black_rook=0
+		b_rook_r=true
 	if Imp.wlb == true:
 		left_white_bishop=0
 	if Imp.wrb == true:
