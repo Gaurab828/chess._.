@@ -38,7 +38,15 @@
 [ext_resource type="FontFile" uid="uid://be2sngnsfopqp" path="res://friendlyscribbles.ttf" id="31_qbyqe"]
 [ext_resource type="Texture2D" uid="uid://bsb5adia7soxe" path="res://images/buttonui5.png" id="33_dd1a2"]
 [ext_resource type="Texture2D" uid="uid://mt8j0i3uyxlp" path="res://images/buttonui4.png" id="34_c7nmu"]
+[ext_resource type="Texture2D" uid="uid://brgu4o6i6td5" path="res://images/buttonui8.png" id="35_40bc3"]
 [ext_resource type="Texture2D" uid="uid://5eswagwgch5h" path="res://images/buttonui2.png" id="37_ns53x"]
+[ext_resource type="Texture2D" uid="uid://dk3guwr8k3yrv" path="res://images/card1.png" id="41_024f7"]
+[ext_resource type="Texture2D" uid="uid://cumiedbe2267d" path="res://images/card2.png" id="42_gfsdx"]
+[ext_resource type="Texture2D" uid="uid://b7j08ncmr72dx" path="res://images/card7.png" id="43_3db0c"]
+[ext_resource type="Texture2D" uid="uid://cqa3dv8gdgy10" path="res://images/card3.png" id="44_tsrta"]
+[ext_resource type="Texture2D" uid="uid://c7pdmjlcvmkv6" path="res://images/card5.png" id="45_gpcrt"]
+[ext_resource type="Texture2D" uid="uid://s8q8c61t2bia" path="res://images/card4.png" id="46_kfhc4"]
+[ext_resource type="Texture2D" uid="uid://cbnrq2m28mbwh" path="res://images/card6.png" id="47_wgrrg"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ig4if"]
 texture = ExtResource("1_5ucis")
@@ -244,6 +252,66 @@ texture = ExtResource("8_qph36")
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r2yq1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jf2v4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k3v8w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gfsdx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3db0c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tsrta"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gpcrt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3o1jt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rvc1y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_grbw7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wgrrg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfhc4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_grum2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ftbu6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pfdat"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hbip7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0nfpe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3q4xy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j1koo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cq0y7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pnd0e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s2n74"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o68qq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v3y14"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_27qob"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jmqei"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_plmm5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x616o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2a1dn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ik3ho"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dcbbs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u0vks"]
 
 [node name="play_area" type="Node2D" unique_id=2008575442]
 
@@ -568,6 +636,16 @@ position = Vector2(987.5, -1049)
 scale = Vector2(1.0880759, 1)
 texture = ExtResource("28_k3v8w")
 
+[node name="Buttonui4" type="Sprite2D" parent="." unique_id=1352338534]
+position = Vector2(242.5, -2238)
+scale = Vector2(1.1244726, 1.0496438)
+texture = ExtResource("34_c7nmu")
+
+[node name="Buttonui5" type="Sprite2D" parent="." unique_id=1019804171]
+position = Vector2(1806, 158)
+scale = Vector2(1.1407411, 1.048951)
+texture = ExtResource("33_dd1a2")
+
 [node name="requests" type="Control" parent="." unique_id=977539445]
 layout_mode = 3
 anchors_preset = 0
@@ -576,10 +654,20 @@ offset_bottom = 40.0
 
 [node name="black_req" type="Button" parent="requests" unique_id=1298730084]
 layout_mode = 0
-offset_left = 6.0
-offset_top = -2292.0
-offset_right = 473.0
-offset_bottom = -2189.0
+offset_left = 477.0
+offset_top = -2186.0
+offset_right = 944.0
+offset_bottom = -2083.0
+rotation = 3.1450436
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("31_qbyqe")
+theme_override_font_sizes/font_size = 58
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k3v8w")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_gfsdx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3db0c")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tsrta")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gpcrt")
+text = "Request Draw"
 script = ExtResource("22_1k1ay")
 
 [node name="white_req" type="Button" parent="requests" unique_id=237568630]
@@ -588,6 +676,15 @@ offset_left = 1597.0
 offset_top = 98.0
 offset_right = 2023.0
 offset_bottom = 210.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("31_qbyqe")
+theme_override_font_sizes/font_size = 58
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3o1jt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rvc1y")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_grbw7")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_wgrrg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kfhc4")
+text = "Request Draw"
 script = ExtResource("23_cfy57")
 
 [node name="black_action" type="Control" parent="." unique_id=953458641]
@@ -597,20 +694,50 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="Buttonui7" type="Sprite2D" parent="black_action" unique_id=690746967]
+position = Vector2(1384, -2197.75)
+scale = Vector2(1.3719014, 1.236)
+texture = ExtResource("19_fjx3d")
+
+[node name="Buttonui2" type="Sprite2D" parent="black_action" unique_id=569904198]
+position = Vector2(1776, -2199.5)
+rotation = -3.137893
+scale = Vector2(1.1320755, 1.1049383)
+texture = ExtResource("37_ns53x")
+
 [node name="accept_b" type="Button" parent="black_action" unique_id=8251628]
 layout_mode = 0
-offset_left = 1671.0
-offset_top = -2200.0
-offset_right = 1954.0
-offset_bottom = -2108.0
+offset_left = 2033.0
+offset_top = -2136.0002
+offset_right = 2541.0
+offset_bottom = -2009.0002
+rotation = -3.1351714
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("31_qbyqe")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxEmpty_grum2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ftbu6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pfdat")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hbip7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0nfpe")
+text = "Accept"
 script = ExtResource("24_lxys1")
 
 [node name="reject_b" type="Button" parent="black_action" unique_id=642838533]
 layout_mode = 0
-offset_left = 1225.0
-offset_top = -2200.0
-offset_right = 1502.0
-offset_bottom = -2127.0
+offset_left = 1325.0
+offset_top = -2253.0
+offset_right = 1443.0
+offset_bottom = -2144.0
+theme_override_fonts/font = ExtResource("31_qbyqe")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3q4xy")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_j1koo")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cq0y7")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_pnd0e")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_s2n74")
+text = "X
+"
 script = ExtResource("24_cfy57")
 
 [node name="white_action" type="Control" parent="." unique_id=907245884]
@@ -620,20 +747,47 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="Buttonui8" type="Sprite2D" parent="white_action" unique_id=1609465243]
+position = Vector2(585.5, 175.5)
+scale = Vector2(1.3095245, 1.0692308)
+texture = ExtResource("35_40bc3")
+
+[node name="Ibuttonui3" type="Sprite2D" parent="white_action" unique_id=474554964]
+position = Vector2(204, 167)
+texture = ExtResource("23_ns53x")
+
 [node name="reject_w" type="Button" parent="white_action" unique_id=1704399297]
 layout_mode = 0
-offset_left = 440.0
-offset_top = 129.0
-offset_right = 742.0
-offset_bottom = 224.0
+offset_left = 521.0
+offset_top = 124.0
+offset_right = 642.0
+offset_bottom = 219.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("31_qbyqe")
+theme_override_font_sizes/font_size = 78
+theme_override_styles/normal = SubResource("StyleBoxEmpty_o68qq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_v3y14")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_27qob")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_jmqei")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_plmm5")
+text = "X"
 script = ExtResource("25_kmmro")
 
 [node name="accept_w" type="Button" parent="white_action" unique_id=444720006]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 143.0
-offset_right = 311.0
-offset_bottom = 227.0
+offset_left = 2.0
+offset_top = 117.0
+offset_right = 420.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("31_qbyqe")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x616o")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2a1dn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ik3ho")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_dcbbs")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u0vks")
+text = "Accept"
 script = ExtResource("27_agkue")
 
 [node name="CircleButton" type="Sprite2D" parent="." unique_id=558745292]
@@ -662,25 +816,85 @@ theme_override_font_sizes/normal_font_size = 100
 text = " White's 
       turn"
 
+[node name="checkmate" type="RichTextLabel" parent="JudgeMessage" unique_id=1829598239]
+visible = false
+offset_left = -203.35086
+offset_top = -75.499954
+offset_right = 243.38376
+offset_bottom = 57.52385
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("31_qbyqe")
+theme_override_font_sizes/normal_font_size = 87
+text = "Checkmate"
+
 [node name="black_turn" type="RichTextLabel" parent="JudgeMessage" unique_id=169061967]
 visible = false
-offset_left = -200.6211
-offset_top = -155.79358
-offset_right = 246.11353
-offset_bottom = 89.88098
+offset_left = 247.93341
+offset_top = 85.08728
+offset_right = 694.66797
+offset_bottom = 330.76184
+rotation = 3.1482315
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("31_qbyqe")
 theme_override_font_sizes/normal_font_size = 100
 text = " Black's 
       turn"
 
-[node name="Buttonui5" type="Sprite2D" parent="." unique_id=1019804171]
-position = Vector2(1814, 156)
-texture = ExtResource("33_dd1a2")
+[node name="accept card" type="Button" parent="." unique_id=171038264]
+visible = false
+offset_left = -1394.0
+offset_top = -2475.0
+offset_right = 3401.0
+offset_bottom = 333.0
 
-[node name="Buttonui4" type="Sprite2D" parent="." unique_id=1352338534]
-position = Vector2(239, -2235)
-texture = ExtResource("34_c7nmu")
+[node name="accepted" type="Sprite2D" parent="." unique_id=1598355903]
+visible = false
+position = Vector2(989.00006, -1036.5)
+scale = Vector2(1.3, 1.301)
+texture = ExtResource("41_024f7")
+
+[node name="cards" type="Button" parent="." unique_id=586112810]
+visible = false
+offset_left = -1387.0
+offset_top = -2472.0002
+offset_right = 3412.0
+offset_bottom = 330.99976
+
+[node name="Card1" type="Sprite2D" parent="." unique_id=666067847]
+visible = false
+position = Vector2(988.5, -1039.75)
+scale = Vector2(1.32, 1.3)
+texture = ExtResource("42_gfsdx")
+
+[node name="Card2" type="Sprite2D" parent="." unique_id=2004959951]
+visible = false
+position = Vector2(996.00006, -1036)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("43_3db0c")
+
+[node name="Card3" type="Sprite2D" parent="." unique_id=1746901503]
+visible = false
+position = Vector2(989.00006, -1040)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("44_tsrta")
+
+[node name="Card4" type="Sprite2D" parent="." unique_id=768382492]
+visible = false
+position = Vector2(989, -1036)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("45_gpcrt")
+
+[node name="Card5" type="Sprite2D" parent="." unique_id=35870111]
+visible = false
+position = Vector2(988.0001, -1036)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("46_kfhc4")
+
+[node name="Card6" type="Sprite2D" parent="." unique_id=1375148016]
+visible = false
+position = Vector2(992, -1037)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("47_wgrrg")
 
 [connection signal="pressed" from="backopt" to="backopt" method="_on_pressed"]
 [connection signal="pressed" from="menu/cancel" to="menu/cancel" method="_on_pressed"]
@@ -694,3 +908,5 @@ texture = ExtResource("34_c7nmu")
 [connection signal="pressed" from="white_action/reject_w" to="white_action/reject_w" method="_on_pressed"]
 [connection signal="pressed" from="white_action/accept_w" to="board" method="_on_accept_w_pressed"]
 [connection signal="pressed" from="white_action/accept_w" to="white_action/accept_w" method="_on_pressed"]
+[connection signal="pressed" from="accept card" to="board" method="_on_accept_card_pressed"]
+[connection signal="pressed" from="cards" to="board" method="_on_cards_pressed"]

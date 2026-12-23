@@ -30,6 +30,16 @@ const white_rook = preload("res://chess-pack/chess-rook-white.png")
 @onready var black_req=$"../white_action"
 @onready var white_turn=$"../JudgeMessage/white_turn"
 @onready var black_turn=$"../JudgeMessage/black_turn"
+@onready var accept_button=$"../accept card"
+@onready var accept_card=$"../accepted"
+@onready var card1 = $"../Card1"
+@onready var card2 = $"../Card2"
+@onready var card3 = $"../Card3"
+@onready var card4 = $"../Card4"
+@onready var card5 = $"../Card5"
+@onready var card6 = $"../Card6"
+@onready var card=$"../cards"
+@onready var checkmate=$"../JudgeMessage/checkmate"
 #variable
 # for black pieces -6--> black king -5--> black queen -4--> black rook -3--> black bishop -2--> black knight -1--> black pawn
 #for empty space 0 mate
@@ -46,6 +56,7 @@ var amount_of_same : Array =[]
 var white_lazy_rook:bool=false
 var  black_lazy_rook:bool=false
 var steps_rook=0
+var alpha
 
 var w_king=false
 var b_king=false
@@ -284,7 +295,10 @@ func set_move(var2, var1):
 		show_option()
 		state = true
 	elif is_stalemate():
-		if white && is_in_check(white_king_pos) || !white && is_in_check(black_king_pos):print("checkmate")
+		if white && is_in_check(white_king_pos) || !white && is_in_check(black_king_pos):
+			checkmate.visible=true
+			white_turn.visible=false
+			black_turn.visible=false
 		else:
 			wdraw.visible=true
 			bdraw.visible=true
@@ -616,20 +630,65 @@ func threefold_position(var1 : Array):
 
 
 func _on_accept_w_pressed() -> void:
-	draw_options(1)
-
-
+	alpha=1
+	accept_card.visible=true
+	accept_button.visible=true
+	var start = $"../accepted".position
+	var tween = create_tween()
+	for j in range(0,2):
+		for i in range(0,3):
+			tween.tween_property($"../accepted","position:x",start.x + 20, 0.1)
+			tween.tween_property($"../accepted","position:x",start.x - 20, 0.1)
+		tween.tween_property($"../accepted","position",start,2)
+	
 func _on_accept_b_pressed() -> void:
-	draw_options(-1)
+	alpha=-1
+	accept_card.visible=true
+	accept_button.visible=true
+	var start = $"../accepted".position
+	var tween = create_tween()
+	for j in range(0,3):
+		for i in range(0,3):
+			tween.tween_property($"../accepted","position:x",start.x + 20, 0.1)
+			tween.tween_property($"../accepted","position:x",start.x - 20, 0.1)
+		tween.tween_property($"../accepted","position",start,2)
+	
+func _on_accept_card_pressed() -> void:
+	draw_options(alpha)
+	card.visible=true
+	accept_card.visible=false
+	accept_button.visible=false
+	
+
+func _on_cards_pressed() -> void:
+	card.visible=false
+	card1.visible=false
+	card2.visible=false
+	card3.visible=false
+	card4.visible=false
+	card5.visible=false
+	card6.visible=false
 
 func draw_options(whos):
 	var num=randi_range(1,6)
-	if num==1:trojan_horse(whos)
-	elif num==2:cursed(whos)
-	elif num==3:lazy_rook(whos)
-	elif num==4:elimination(whos)
-	elif num==5:pawn_promotion(whos)
-	else: piece_demotion(whos)
+	if num==1:
+		card1.visible=true
+		trojan_horse(whos)
+	elif num==2:
+		card2.visible=true
+		cursed(whos)
+	elif num==3:
+		card3.visible=true
+		lazy_rook(whos)
+	elif num==4:
+		card4.visible=true
+		elimination(whos)
+	elif num==5:
+		card5.visible=true
+		pawn_promotion(whos)
+	else:
+		card6.visible=true
+		piece_demotion(whos)
 func trojan_horse(whos):
 	for i in board_size:
 		if black_req.visible || white_req.visible:
@@ -697,7 +756,7 @@ func elimination(whos):
 			break
 		check=false
 	display_board()
-
+	
 func pawn_promotion(whos):
 	for i in board_size:
 		if black_req.visible || white_req.visible:
