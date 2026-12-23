@@ -21,6 +21,16 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tnbdj"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k3v8w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_40bc3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tsrta"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_024f7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3db0c"]
+
 [node name="Node" type="Node" unique_id=998777196]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1173144412]
@@ -415,6 +425,11 @@ offset_bottom = -413.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_tnbdj")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_k3v8w")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_40bc3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_tsrta")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_024f7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3db0c")
 text = "<~"
 script = ExtResource("8_hvxv6")
 
