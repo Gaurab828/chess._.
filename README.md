@@ -27,3 +27,4 @@ credits:
 https://kmlgames.itch.io/friendly-scribbles :: thanks for cool text designs (font). :).  
 https://joszs.itch.io/chess-pack :: thanks for chess asset. :).        
 gemini for coloring my drawing :).   
+I almost forgot thanks to my friend you lending me use her song :: https://app.slack.com/client/E09V59WQY1E/C0BKPS1HUPR?skip_today=1
