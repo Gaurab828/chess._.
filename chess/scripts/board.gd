@@ -28,6 +28,8 @@ const white_rook = preload("res://chess-pack/chess-rook-white.png")
 @onready var wdraw=$"../DrawWhite"
 @onready var white_req=$"../black_action"
 @onready var black_req=$"../white_action"
+@onready var white_turn=$"../JudgeMessage/white_turn"
+@onready var black_turn=$"../JudgeMessage/black_turn"
 #variable
 # for black pieces -6--> black king -5--> black queen -4--> black rook -3--> black bishop -2--> black knight -1--> black pawn
 #for empty space 0 mate
@@ -41,6 +43,9 @@ var selected_move : Vector2
 var promotion_square=null
 var unique_board_move: Array = []
 var amount_of_same : Array =[]
+var white_lazy_rook:bool=false
+var  black_lazy_rook:bool=false
+var steps_rook=0
 
 var w_king=false
 var b_king=false
@@ -149,7 +154,7 @@ func _input(event):
 			
 
 func is_mouse_out():
-	if (get_global_mouse_position().x < 0 || get_global_mouse_position().x > 2000 || get_global_mouse_position().y < -2000 || get_global_mouse_position().y >0): return true
+	if (get_global_mouse_position().x <= 0 || get_global_mouse_position().x >= 2000 || get_global_mouse_position().y <= -2000 || get_global_mouse_position().y >= 0): return true
 	return false
 	
 func display_board():
@@ -260,6 +265,12 @@ func set_move(var2, var1):
 			board[var2][var1]=board[selected_piece.x][selected_piece.y]
 			board[selected_piece.x][selected_piece.y] = 0
 			white = !white
+			if white :
+				white_turn.visible=true
+				black_turn.visible=false
+			else:
+				white_turn.visible=false
+				black_turn.visible=true
 			if random_promotion:
 				random_promotion=false
 				apply_random_promotion(i)
@@ -306,6 +317,10 @@ func get_rook_moves(piece_position: Vector2):
 		var pos = piece_position
 		pos += i
 		while is_valid_position(pos):
+			if (white_lazy_rook && white) || (black_lazy_rook && !white):
+				if(steps_rook<4):
+					steps_rook+=1
+				else:break
 			if is_empty(pos):
 				board[pos.x][pos.y]=4 if white else -4
 				board[piece_position.x][piece_position.y]=0
@@ -320,9 +335,11 @@ func get_rook_moves(piece_position: Vector2):
 				board[pos.x][pos.y]=t
 				board[piece_position.x][piece_position.y]=4 if white else -4
 				break
-			else: break
+			else: 
+				steps_rook=0
+				break
 			pos += i
-			
+		steps_rook=0
 	return _moves
 	
 func get_bishop_moves(piece_position: Vector2):
@@ -394,14 +411,14 @@ func get_king_moves(piece_position: Vector2):
 				elif is_enemy(pos):
 					_moves.append(pos)
 	if white && !w_king:
-		if !w_rook_l && is_empty(Vector2(0,1)) && is_empty(Vector2(0,2))&& !is_in_check(Vector2(0,2)) && is_empty(Vector2(0,3) && !is_in_check(Vector2(0,4))):
+		if !w_rook_l && is_empty(Vector2(0,1)) && is_empty(Vector2(0,2))&& !is_in_check(Vector2(0,2)) && is_empty(Vector2(0,3)) && !is_in_check(Vector2(0,3)) && !is_in_check(Vector2(0,4)):
 			_moves.append(Vector2(0,2))
-		if !w_rook_r && is_empty(Vector2(0,5)) && is_empty(Vector2(0,6)) && !is_in_check(Vector2(0,4)) && !is_in_check(Vector2(0,6)):
+		if !w_rook_r && is_empty(Vector2(0,5)) && !is_in_check(Vector2(0,5)) && is_empty(Vector2(0,6)) && !is_in_check(Vector2(0,4)) && !is_in_check(Vector2(0,6)):
 			_moves.append(Vector2(0,6))
 	elif !white && !b_king:
-		if !b_rook_l && is_empty(Vector2(7,1)) && is_empty(Vector2(7,2)) && is_empty(Vector2(7,3)) && !is_in_check(Vector2(7,4))&& !is_in_check(Vector2(7,2)):
+		if !b_rook_r && is_empty(Vector2(7,1)) && is_empty(Vector2(7,2)) && is_empty(Vector2(7,3)) && !is_in_check(Vector2(7,3)) && !is_in_check(Vector2(7,4))&& !is_in_check(Vector2(7,2)):
 			_moves.append(Vector2(7,2))
-		if !b_rook_r && is_empty(Vector2(7,5)) && is_empty(Vector2(7,6))&& !is_in_check(Vector2(7,4))&& !is_in_check(Vector2(7,6)):
+		if !b_rook_l && is_empty(Vector2(7,5))&& !is_in_check(Vector2(7,5)) && is_empty(Vector2(7,6))&& !is_in_check(Vector2(7,4))&& !is_in_check(Vector2(7,6)):
 			_moves.append(Vector2(7,6))
 	if white:
 		board[white_king_pos.x][white_king_pos.y]=6
@@ -596,3 +613,120 @@ func threefold_position(var1 : Array):
 			return
 	unique_board_move.append(var1.duplicate(true))
 	amount_of_same.append(1)
+
+
+func _on_accept_w_pressed() -> void:
+	draw_options(1)
+
+
+func _on_accept_b_pressed() -> void:
+	draw_options(-1)
+
+func draw_options(whos):
+	var num=randi_range(1,6)
+	if num==1:trojan_horse(whos)
+	elif num==2:cursed(whos)
+	elif num==3:lazy_rook(whos)
+	elif num==4:elimination(whos)
+	elif num==5:pawn_promotion(whos)
+	else: piece_demotion(whos)
+func trojan_horse(whos):
+	for i in board_size:
+		if black_req.visible || white_req.visible:
+			for j in board_size:
+				if board[j][i]==2*whos:
+					board[j][i]=-2*whos
+					black_req.visible=false
+					white_req.visible=false
+					break
+	display_board()
+	
+func cursed(whos):
+	var istherepawn=false
+	for i in board_size:
+		if black_req.visible || white_req.visible:
+			for j in board_size:
+				if board[j][i]==-1*whos:
+					board[j][i]=0
+					istherepawn=true
+					black_req.visible=false
+					white_req.visible=false
+					break
+	if !istherepawn:
+		black_req.visible=false
+		white_req.visible=false
+	display_board()
+	
+func lazy_rook(whos):
+	if whos==1:
+		white_lazy_rook=true
+	else:
+		black_lazy_rook=true
+	black_req.visible=false
+	white_req.visible=false
+	
+func elimination(whos):
+	var check=false
+	while(black_req.visible)||(white_req.visible):
+		var random = randi_range(1,5)
+		for i in board_size:
+			if black_req.visible || white_req.visible:
+				for j in board_size:
+					if (whos==1 && board[j][i]!=6) || (whos==-1 && board[j][i]!=-6):
+						check=true 
+					if board[j][i]==random*whos:
+						board[j][i]=0
+						if random==4:
+							if j == 0:
+								if i == 0:
+									w_rook_l=true
+								elif i == 7:
+									b_rook_r=true
+							elif j == 7:
+								if i == 0:
+									w_rook_r=true
+								elif i == 7:
+									b_rook_l=true
+								
+						black_req.visible=false
+						white_req.visible=false
+						break
+		if !check:
+			black_req.visible=false
+			white_req.visible=false
+			break
+		check=false
+	display_board()
+
+func pawn_promotion(whos):
+	for i in board_size:
+		if black_req.visible || white_req.visible:
+			for j in board_size:
+				if board[j][i]==-1*whos:
+					board[j][i]=-whos*randi_range(2,5)
+					black_req.visible=false
+					white_req.visible=false
+					break
+	display_board()
+
+func piece_demotion(whos):
+	var check=true
+	while(black_req.visible)||(white_req.visible):
+		var random = randi_range(2,5)
+		for i in board_size:
+			if black_req.visible || white_req.visible:
+				for j in board_size:
+					if whos==1 && j==7:break 
+					if whos==-1 && j==0:continue
+					if (whos==1 && board[j][i]>1 && board[j][i]!=6) || (whos==-1 && -board[j][i]>1 && board[j][i]!=-6):
+						check= true
+					if board[j][i]==random*whos:
+						board[j][i]=1*whos
+						black_req.visible=false
+						white_req.visible=false
+						break
+		if !check:
+			black_req.visible=false
+			white_req.visible=false
+		check= false
+	display_board()

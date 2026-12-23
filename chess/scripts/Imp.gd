@@ -15,3 +15,5 @@ var wq :bool = false
 var bq :bool = false
 var wrp:bool = false
 var brp:bool = false
+var wrd:bool = false
+var brd:bool = false

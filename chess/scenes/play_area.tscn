@@ -24,7 +24,13 @@
 [ext_resource type="Script" uid="uid://ditps81mkf28d" path="res://scripts/black_req.gd" id="22_1k1ay"]
 [ext_resource type="Script" uid="uid://rayrbh30pkb2" path="res://scripts/white_req.gd" id="23_cfy57"]
 [ext_resource type="Script" uid="uid://eh8s7tryv116" path="res://scripts/reject_b.gd" id="24_cfy57"]
+[ext_resource type="Script" uid="uid://cy186j770o437" path="res://scripts/accept_b.gd" id="24_lxys1"]
 [ext_resource type="Script" uid="uid://bktbsygqswnkk" path="res://scripts/reject_w.gd" id="25_kmmro"]
+[ext_resource type="Script" uid="uid://dyln32ao3yhmr" path="res://scripts/accept_w.gd" id="27_agkue"]
+[ext_resource type="Texture2D" uid="uid://d0e8gyoawpw7p" path="res://circle_button.png" id="28_1c4mn"]
+[ext_resource type="Texture2D" uid="uid://v7piaosp7448" path="res://judge.png" id="28_agkue"]
+[ext_resource type="Texture2D" uid="uid://b2kmvlo6y6f2v" path="res://judge message.png" id="30_b6kw3"]
+[ext_resource type="FontFile" uid="uid://be2sngnsfopqp" path="res://friendlyscribbles.ttf" id="31_qbyqe"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ig4if"]
 texture = ExtResource("1_5ucis")
@@ -485,6 +491,7 @@ offset_left = 1671.0
 offset_top = -2200.0
 offset_right = 1954.0
 offset_bottom = -2108.0
+script = ExtResource("24_lxys1")
 
 [node name="reject_b" type="Button" parent="black_action" unique_id=642838533]
 layout_mode = 0
@@ -515,6 +522,45 @@ offset_left = 73.0
 offset_top = 143.0
 offset_right = 311.0
 offset_bottom = 227.0
+script = ExtResource("27_agkue")
+
+[node name="CircleButton" type="Sprite2D" parent="." unique_id=558745292]
+position = Vector2(2255, -893)
+scale = Vector2(1.1866666, 1.12628)
+texture = ExtResource("28_1c4mn")
+
+[node name="Judge" type="Sprite2D" parent="." unique_id=1014628229]
+position = Vector2(2259, -992.99994)
+scale = Vector2(4.7175, 4.3875)
+texture = ExtResource("28_agkue")
+
+[node name="JudgeMessage" type="Sprite2D" parent="." unique_id=1155137905]
+position = Vector2(2522.5, -1255)
+scale = Vector2(1.0990855, 0.8344373)
+texture = ExtResource("30_b6kw3")
+
+[node name="white_turn" type="RichTextLabel" parent="JudgeMessage" unique_id=865871921]
+offset_left = -200.6211
+offset_top = -155.79358
+offset_right = 246.11353
+offset_bottom = 89.88098
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("31_qbyqe")
+theme_override_font_sizes/normal_font_size = 100
+text = " White's 
+      turn"
+
+[node name="black_turn" type="RichTextLabel" parent="JudgeMessage" unique_id=169061967]
+visible = false
+offset_left = -200.6211
+offset_top = -155.79358
+offset_right = 246.11353
+offset_bottom = 89.88098
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("31_qbyqe")
+theme_override_font_sizes/normal_font_size = 100
+text = " Black's 
+      turn"
 
 [connection signal="pressed" from="backopt" to="backopt" method="_on_pressed"]
 [connection signal="pressed" from="menu/cancel" to="menu/cancel" method="_on_pressed"]
@@ -522,5 +568,9 @@ offset_bottom = 227.0
 [connection signal="pressed" from="menu/cross" to="menu/cross" method="_on_pressed"]
 [connection signal="pressed" from="requests/black_req" to="requests/black_req" method="_on_pressed"]
 [connection signal="pressed" from="requests/white_req" to="requests/white_req" method="_on_pressed"]
+[connection signal="pressed" from="black_action/accept_b" to="board" method="_on_accept_b_pressed"]
+[connection signal="pressed" from="black_action/accept_b" to="black_action/accept_b" method="_on_pressed"]
 [connection signal="pressed" from="black_action/reject_b" to="black_action/reject_b" method="_on_pressed"]
 [connection signal="pressed" from="white_action/reject_w" to="white_action/reject_w" method="_on_pressed"]
+[connection signal="pressed" from="white_action/accept_w" to="board" method="_on_accept_w_pressed"]
+[connection signal="pressed" from="white_action/accept_w" to="white_action/accept_w" method="_on_pressed"]

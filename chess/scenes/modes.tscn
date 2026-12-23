@@ -7,8 +7,19 @@
 [ext_resource type="Texture2D" uid="uid://dqnq858jq0ffk" path="res://bg 5.jpg" id="5_sw8vx"]
 [ext_resource type="Texture2D" uid="uid://b2facq42fklij" path="res://bg 6.jpg" id="6_8danh"]
 [ext_resource type="FontFile" uid="uid://be2sngnsfopqp" path="res://friendlyscribbles.ttf" id="7_esbwd"]
+[ext_resource type="Texture2D" uid="uid://dvt0ctlok2uwm" path="res://images/bg over bg.png" id="7_mtv61"]
 [ext_resource type="Script" uid="uid://bi72nba56yjmc" path="res://scripts/mode_to_home.gd" id="8_hvxv6"]
+[ext_resource type="Texture2D" uid="uid://wuo7l8fve0ro" path="res://images/switchnormalon.png" id="9_8danh"]
 [ext_resource type="Script" uid="uid://saheopubdx8e" path="res://scripts/handicaps.gd" id="9_a2r11"]
+[ext_resource type="Texture2D" uid="uid://bbxe8s6tlqsun" path="res://images/switchnormal.png" id="10_0lmsr"]
+[ext_resource type="Texture2D" uid="uid://csly1jdpdehrn" path="res://images/switchspecialon.png" id="11_yirx3"]
+[ext_resource type="Texture2D" uid="uid://cigqhtc6u1kkf" path="res://images/switchspecial.png" id="12_mtv61"]
+[ext_resource type="Texture2D" uid="uid://brgu4o6i6td5" path="res://images/buttonui8.png" id="14_slpjg"]
+[ext_resource type="Texture2D" uid="uid://hs1lxc5c73gq" path="res://images/underline.png" id="15_tnbdj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ig4if"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tnbdj"]
 
 [node name="Node" type="Node" unique_id=998777196]
 
@@ -38,31 +49,36 @@ texture = ExtResource("5_sw8vx")
 position = Vector2(2, 1)
 texture = ExtResource("6_8danh")
 
+[node name="BgOverBg" type="Sprite2D" parent="." unique_id=1793723369]
+position = Vector2(-24.50001, -2.4999561)
+scale = Vector2(0.8088302, 0.6945844)
+texture = ExtResource("7_mtv61")
+
 [node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=2104333611]
-offset_left = -383.0
-offset_top = -348.0
-offset_right = -108.0
-offset_bottom = -261.0
+offset_left = -346.0
+offset_top = -436.0
+offset_right = -78.0
+offset_bottom = -372.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
-theme_override_font_sizes/normal_font_size = 44
+theme_override_font_sizes/normal_font_size = 54
 bbcode_enabled = true
 text = "[center]White"
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1932870732]
-offset_left = 84.0
-offset_top = -355.0
-offset_right = 359.0
-offset_bottom = -268.0
+offset_left = 50.0
+offset_top = -431.0
+offset_right = 325.0
+offset_bottom = -344.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
-theme_override_font_sizes/normal_font_size = 44
+theme_override_font_sizes/normal_font_size = 54
 bbcode_enabled = true
 text = "[center]Black"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1524069024]
-offset_left = -1036.0
-offset_top = -314.0
-offset_right = -407.0
-offset_bottom = -248.0
+offset_left = -802.0
+offset_top = 421.0
+offset_right = -431.0
+offset_bottom = 487.0
 theme_override_fonts/normal_font = ExtResource("7_esbwd")
 theme_override_font_sizes/normal_font_size = 56
 bbcode_enabled = true
@@ -83,73 +99,181 @@ script = ExtResource("9_a2r11")
 
 [node name="white_queen" type="CheckButton" parent="Control" unique_id=635484612]
 layout_mode = 0
-offset_left = -80.0
-offset_top = -170.0
-offset_right = -36.0
-offset_bottom = -107.0
+offset_left = -164.0
+offset_top = -155.0
+offset_right = -111.33333
+offset_bottom = -113.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
-theme_override_font_sizes/font_size = 40
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_ig4if")
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="w_right_knight" type="CheckButton" parent="Control" unique_id=1603036856]
 layout_mode = 0
-offset_left = -77.0
-offset_top = 15.0
-offset_right = -33.0
-offset_bottom = 78.0
+offset_left = -161.0
+offset_top = 85.0
+offset_right = -109.0
+offset_bottom = 148.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="w_left_knight" type="CheckButton" parent="Control" unique_id=2079417012]
 layout_mode = 0
-offset_left = -78.0
-offset_top = -79.0
-offset_right = -34.0
-offset_bottom = -16.0
+offset_left = -163.00002
+offset_top = 185.0
+offset_right = -111.000015
+offset_bottom = 248.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="w_right_bishop" type="CheckButton" parent="Control" unique_id=1182008389]
 layout_mode = 0
-offset_left = -79.0
-offset_top = 380.0
-offset_right = -35.0
-offset_bottom = 443.0
+offset_left = -161.0
+offset_top = -85.0
+offset_right = -109.0
+offset_bottom = -22.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="w_left_bishop" type="CheckButton" parent="Control" unique_id=1701175106]
 layout_mode = 0
-offset_left = -80.0
+offset_left = -161.0
+offset_top = 2.0
+offset_right = -109.0
+offset_bottom = 65.0
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 12
+size_flags_vertical = 12
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
+text = "
+"
+
+[node name="w_right_rook" type="CheckButton" parent="Control" unique_id=439133327]
+layout_mode = 0
+offset_left = -165.00002
+offset_top = 278.0
+offset_right = -113.000015
+offset_bottom = 341.0
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 12
+size_flags_vertical = 12
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
+text = "
+"
+
+[node name="w_left_rook" type="CheckButton" parent="Control" unique_id=1518749150]
+layout_mode = 0
+offset_left = -164.0
+offset_top = 376.0
+offset_right = -112.0
+offset_bottom = 439.0
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 12
+size_flags_vertical = 12
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
+text = "
+"
+
+[node name="b_right_bishop" type="CheckButton" parent="Control" unique_id=1450370897]
+layout_mode = 0
+offset_left = 400.0
+offset_top = -83.0
+offset_right = 452.0
+offset_bottom = -20.0
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 12
+size_flags_vertical = 12
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
+text = "
+"
+
+[node name="b_left_bishop" type="CheckButton" parent="Control" unique_id=1716248388]
+layout_mode = 0
+offset_left = 401.0
+offset_top = 9.0
+offset_right = 453.0
+offset_bottom = 72.0
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 12
+size_flags_vertical = 12
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
+text = "
+"
+
+[node name="b_right_rook" type="CheckButton" parent="Control" unique_id=1738929404]
+layout_mode = 0
+offset_left = 402.00003
 offset_top = 284.0
-offset_right = -36.0
+offset_right = 454.00003
 offset_bottom = 347.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
@@ -157,143 +281,75 @@ size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
-text = "
-"
-
-[node name="w_right_rook" type="CheckButton" parent="Control" unique_id=439133327]
-layout_mode = 0
-offset_left = -78.0
-offset_top = 197.0
-offset_right = -34.0
-offset_bottom = 260.0
-scale = Vector2(1.5, 1.5)
-size_flags_horizontal = 12
-size_flags_vertical = 12
-size_flags_stretch_ratio = 0.0
-offset_transform_enabled = true
-offset_transform_scale = Vector2(2, 2)
-theme_override_font_sizes/font_size = 40
-text = "
-"
-
-[node name="w_left_rook" type="CheckButton" parent="Control" unique_id=1518749150]
-layout_mode = 0
-offset_left = -77.0
-offset_top = 100.0
-offset_right = -33.0
-offset_bottom = 163.0
-scale = Vector2(1.5, 1.5)
-size_flags_horizontal = 12
-size_flags_vertical = 12
-size_flags_stretch_ratio = 0.0
-offset_transform_enabled = true
-offset_transform_scale = Vector2(2, 2)
-theme_override_font_sizes/font_size = 40
-text = "
-"
-
-[node name="b_right_bishop" type="CheckButton" parent="Control" unique_id=1450370897]
-layout_mode = 0
-offset_left = 379.0
-offset_top = 391.0
-offset_right = 423.0
-offset_bottom = 454.0
-scale = Vector2(1.5, 1.5)
-size_flags_horizontal = 12
-size_flags_vertical = 12
-size_flags_stretch_ratio = 0.0
-offset_transform_enabled = true
-offset_transform_scale = Vector2(2, 2)
-theme_override_font_sizes/font_size = 40
-text = "
-"
-
-[node name="b_left_bishop" type="CheckButton" parent="Control" unique_id=1716248388]
-layout_mode = 0
-offset_left = 379.0
-offset_top = 304.0
-offset_right = 423.0
-offset_bottom = 367.0
-scale = Vector2(1.5, 1.5)
-size_flags_horizontal = 12
-size_flags_vertical = 12
-size_flags_stretch_ratio = 0.0
-offset_transform_enabled = true
-offset_transform_scale = Vector2(2, 2)
-theme_override_font_sizes/font_size = 40
-text = "
-"
-
-[node name="b_right_rook" type="CheckButton" parent="Control" unique_id=1738929404]
-layout_mode = 0
-offset_left = 379.0
-offset_top = 207.0
-offset_right = 423.0
-offset_bottom = 270.0
-scale = Vector2(1.5, 1.5)
-size_flags_horizontal = 12
-size_flags_vertical = 12
-size_flags_stretch_ratio = 0.0
-offset_transform_enabled = true
-offset_transform_scale = Vector2(2, 2)
-theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="b_left_rook" type="CheckButton" parent="Control" unique_id=1173761401]
 layout_mode = 0
-offset_left = 369.0
-offset_top = 103.0
-offset_right = 413.0
-offset_bottom = 166.0
+offset_left = 403.0
+offset_top = 371.00003
+offset_right = 455.0
+offset_bottom = 434.00003
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="b_right_knight" type="CheckButton" parent="Control" unique_id=1084123]
 layout_mode = 0
-offset_left = 370.0
-offset_top = 18.0
-offset_right = 414.0
-offset_bottom = 81.0
+offset_left = 400.0
+offset_top = 105.0
+offset_right = 452.0
+offset_bottom = 168.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="b_left_knight" type="CheckButton" parent="Control" unique_id=1732186860]
 layout_mode = 0
-offset_left = 371.0
-offset_top = -71.0
-offset_right = 415.0
-offset_bottom = -8.0
+offset_left = 400.0
+offset_top = 194.0
+offset_right = 452.0
+offset_bottom = 257.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="black_queen" type="CheckButton" parent="Control" unique_id=750683399]
 layout_mode = 0
-offset_left = 370.0
+offset_left = 399.0
 offset_top = -169.0
-offset_right = 414.0
+offset_right = 451.0
 offset_bottom = -106.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
@@ -301,48 +357,234 @@ size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("9_8danh")
+theme_override_icons/unchecked = ExtResource("10_0lmsr")
 text = "
 "
 
 [node name="black_RNGpromotion" type="CheckButton" parent="Control" unique_id=201645119]
 layout_mode = 0
-offset_left = 377.0
-offset_top = 471.0
-offset_right = 421.0
-offset_bottom = 534.0
+offset_left = 403.0
+offset_top = 457.0
+offset_right = 455.0
+offset_bottom = 520.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("11_yirx3")
+theme_override_icons/unchecked = ExtResource("12_mtv61")
 text = "
 "
 
 [node name="white_RNGpromotion" type="CheckButton" parent="Control" unique_id=1166396804]
 layout_mode = 0
-offset_left = -77.0
-offset_top = 469.0
-offset_right = -33.0
-offset_bottom = 532.0
+offset_left = -164.0
+offset_top = 460.00003
+offset_right = -112.0
+offset_bottom = 523.0
 scale = Vector2(1.5, 1.5)
 size_flags_horizontal = 12
 size_flags_vertical = 12
 size_flags_stretch_ratio = 0.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(2, 2)
+theme_override_constants/icon_max_width = 40
 theme_override_font_sizes/font_size = 40
+theme_override_icons/checked = ExtResource("11_yirx3")
+theme_override_icons/unchecked = ExtResource("12_mtv61")
 text = "
 "
 
+[node name="Buttonui8" type="Sprite2D" parent="." unique_id=1164631324]
+position = Vector2(-860, -458.5)
+scale = Vector2(1.1428571, 0.9769228)
+texture = ExtResource("14_slpjg")
+
 [node name="Button" type="Button" parent="." unique_id=894437244]
-offset_left = -790.0
-offset_top = -407.0
-offset_right = -668.0
-offset_bottom = -338.0
+offset_left = -918.0
+offset_top = -509.0
+offset_right = -809.0
+offset_bottom = -413.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tnbdj")
+text = "<~"
 script = ExtResource("8_hvxv6")
+
+[node name="Underline" type="Sprite2D" parent="." unique_id=896979377]
+position = Vector2(-1.1920929e-07, -413)
+rotation = 1.574403
+scale = Vector2(0.14714018, 1)
+texture = ExtResource("15_tnbdj")
+
+[node name="texts" type="Node2D" parent="." unique_id=356440210]
+
+[node name="queen" type="Label" parent="texts" unique_id=362159345]
+offset_left = -445.0
+offset_top = -290.0
+offset_right = -259.0
+offset_bottom = -236.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Queen "
+
+[node name="bishop_r" type="Label" parent="texts" unique_id=432830264]
+offset_left = -454.0
+offset_top = -200.0
+offset_right = -268.0
+offset_bottom = -146.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Right Bishop"
+
+[node name="bishop_l" type="Label" parent="texts" unique_id=274448580]
+offset_left = -454.0
+offset_top = -109.0
+offset_right = -268.0
+offset_bottom = -55.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Left Bishop"
+
+[node name="knight_r" type="Label" parent="texts" unique_id=847130519]
+offset_left = -459.0
+offset_top = -18.0
+offset_right = -273.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Right Knight"
+
+[node name="knight_l" type="Label" parent="texts" unique_id=712439463]
+offset_left = -463.0
+offset_top = 74.0
+offset_right = -277.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Left Knight"
+
+[node name="rook_r" type="Label" parent="texts" unique_id=1178209395]
+offset_left = -465.0
+offset_top = 156.0
+offset_right = -279.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Right Rook"
+
+[node name="rook_l" type="Label" parent="texts" unique_id=1357382364]
+offset_left = -464.0
+offset_top = 240.0
+offset_right = -278.0
+offset_bottom = 294.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Left Rook"
+
+[node name="random promotion" type="Label" parent="texts" unique_id=125052073]
+offset_left = -503.0
+offset_top = 337.0
+offset_right = -227.0
+offset_bottom = 391.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "RNG promotion"
+
+[node name="queen2" type="Label" parent="texts" unique_id=54673565]
+offset_left = 108.0
+offset_top = -288.0
+offset_right = 294.0
+offset_bottom = -234.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Queen "
+
+[node name="bishop_r2" type="Label" parent="texts" unique_id=433134324]
+offset_left = 99.0
+offset_top = -198.0
+offset_right = 317.0
+offset_bottom = -144.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Right Bishop"
+
+[node name="bishop_l2" type="Label" parent="texts" unique_id=730027586]
+offset_left = 99.0
+offset_top = -107.0
+offset_right = 304.0
+offset_bottom = -53.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Left Bishop"
+
+[node name="knight_r2" type="Label" parent="texts" unique_id=1980472700]
+offset_left = 94.0
+offset_top = -16.0
+offset_right = 306.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Right Knight"
+
+[node name="knight_l2" type="Label" parent="texts" unique_id=1645472014]
+offset_left = 90.0
+offset_top = 76.0
+offset_right = 289.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Left Knight"
+
+[node name="rook_r2" type="Label" parent="texts" unique_id=530275081]
+offset_left = 88.0
+offset_top = 158.0
+offset_right = 283.0
+offset_bottom = 212.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Right Rook"
+
+[node name="rook_l2" type="Label" parent="texts" unique_id=1359645529]
+offset_left = 89.0
+offset_top = 242.0
+offset_right = 275.0
+offset_bottom = 296.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "Left Rook"
+
+[node name="random promotion2" type="Label" parent="texts" unique_id=425423473]
+offset_left = 50.0
+offset_top = 339.0
+offset_right = 326.0
+offset_bottom = 393.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_esbwd")
+theme_override_font_sizes/font_size = 40
+text = "RNG promotion"
 
 [connection signal="pressed" from="Control/white_queen" to="Control" method="_on_white_queen_pressed"]
 [connection signal="pressed" from="Control/w_right_knight" to="Control" method="_on_w_right_knight_pressed"]
